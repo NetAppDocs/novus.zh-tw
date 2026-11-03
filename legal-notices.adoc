@@ -51,3 +51,7 @@ link:https://www.netapp.com/company/legal/privacy-policy/["https://www.netapp.co
 == 開放原始碼
 
 通知文件提供有關 NetApp 軟體中使用的第三方版權和授權的資訊。
+
+* https://library.netapp.com/ecm/ecm_get_file/ECMLP3392268["ONTAP 9.19.1P91 通知"^]
+* https://library.netapp.com/ecm/ecm_get_file/ecmlp3392264["NetApp Data Director 26.10 通知"^]
+
