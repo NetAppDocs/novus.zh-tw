@@ -1,0 +1,50 @@
+---
+sidebar: sidebar 
+permalink: faq-novus.html 
+keywords: novus, novus system, faq, frequently asked questions 
+summary: 此常見問題解答清單提供您可能對 Novus 儲存系統有疑問的解答。它還包含在更詳細探索產品時可能會有所幫助的概念與術語。 
+---
+= Novus 儲存系統常見問題解答
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+此常見問題解答清單提供您可能對 Novus 儲存系統有疑問的解答。它還包含在更詳細探索產品時可能會有所幫助的概念與術語。
+
+.NetApp Novus 支援哪些通訊協定？
+Novus 支援以下通訊協定：
+
+* 搭配 NFS v4.2 的 pNFS（pNFS 靈活檔案佈局所需）
+* 基於 RDMA 的 NFS
+* NVIDIA GPUDirect
+
+
+.Novus 是否支援 pNFS 靈活檔案佈局？
+是的，支援 pNFS 靈活檔案佈局。對於採用寬條帶化的靈活檔案佈局，您需要在受支援的 Linux 經銷中使用 NFS 用戶端。截至 2026 年 10 月，只有 Ubuntu 26.04 隨附的 NFS 用戶端支援寬條帶化。
+
+.Novus 是否需要自訂檔案系統用戶端？
+不。Novus 可與標準 NFS 用戶端配合使用。
+
+.Novus 是否支援多租戶？
+是的——Novus 使用以下方式提供安全的多租戶：
+
+* 中繼資料階層的命名空間隔離
+* 透過子網路/VLAN 進行網路隔離
+* 節點池：專用 Novus Data Director、命名空間和 KVS
+* 每個租戶的身分供應商與加密金鑰管理
+* 租戶專用的資料伺服器
+
+
+.Novus 叢集的最大儲存容量是多少？
+Novus 的初始版本最多支援 600 個 AFF A90 HA 配對（系統）。叢集的總儲存設備限制取決於所用磁碟機的容量。
+
+.中繼資料如何在 Novus Data Directors 之間進行分割與保護？
+中繼資料在節點群組之間進行分片，並在每個節點群組內進行三重複製。一個節點群組包含三個 Data Directors ，這就是為什麼中繼資料階層總是以三的倍數擴充的原因。分片是按鍵範圍進行的——例如，一個節點群組包含鍵 A 到 N ，另一個節點群組包含 M 到 Z ——因此，隨著節點群組的增加，中繼資料表會分割到更廣泛的集合中。
+
+.現有的 ONTAP AFF A90 叢集能否重新利用並用於 Novus？
+否。現有的 ONTAP 控制器無法重新利用或升級以用於 Novus 部署。您必須為 NetApp Novus 購買新的 AFF A90。

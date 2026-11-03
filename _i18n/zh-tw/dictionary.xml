@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocks>
+  <block id="0cfc0df31483f98b0c522ea552176434" category="summary">此常見問題解答清單提供您可能對 Novus 儲存系統有疑問的解答。它還包含在更詳細探索產品時可能會有所幫助的概念與術語。</block>
+  <block id="32ec884504c435e0e52ff73dc41e50c9" category="doc">Novus 儲存系統常見問題解答</block>
+  <block id="f23592cfe157925dc8982e3f7697d68a" category="paragraph-title">NetApp Novus 支援哪些通訊協定？</block>
+  <block id="c99c8844776a3f728f10c4ff862fec99" category="paragraph">Novus 支援以下通訊協定：</block>
+  <block id="670181787cd4f84290dbf71e55ed0d32" category="list-text">搭配 NFS v4.2 的 pNFS（pNFS 靈活檔案佈局所需）</block>
+  <block id="3f91a2c4d8ba66304e817a6c1c8d8086" category="list-text">基於 RDMA 的 NFS</block>
+  <block id="a4cf6d511a4b9e5f03a1ce0e60ec26a9" category="list-text">NVIDIA GPUDirect</block>
+  <block id="4051c2ab9f38c1f847cebe04cd34176e" category="paragraph-title">Novus 是否支援 pNFS 靈活檔案佈局？</block>
+  <block id="6f6de87f758984d4d08925c6289fa983" category="paragraph">是的，支援 pNFS 靈活檔案佈局。對於採用寬條帶化的靈活檔案佈局，您需要在受支援的 Linux 經銷中使用 NFS 用戶端。截至 2026 年 10 月，只有 Ubuntu 26.04 隨附的 NFS 用戶端支援寬條帶化。</block>
+  <block id="f4486b27b5e351620bc976902fb3eee1" category="paragraph-title">Novus 是否需要自訂檔案系統用戶端？</block>
+  <block id="b55ddf3070e6aee507d4a6a0255796f8" category="paragraph">不。Novus 可與標準 NFS 用戶端配合使用。</block>
+  <block id="25c51cabb1f47ae72c3339204d569970" category="paragraph-title">Novus 是否支援多租戶？</block>
+  <block id="fffe10d716263a47a522f96ac514d6d8" category="paragraph">是的——Novus 使用以下方式提供安全的多租戶：</block>
+  <block id="b0b170682a0c504c4acf4028b208ce51" category="list-text">中繼資料階層的命名空間隔離</block>
+  <block id="0e9704b02270e0333667fa7006c2958f" category="list-text">透過子網路/VLAN 進行網路隔離</block>
+  <block id="25fdaad3da4c767cd425b32cb001c636" category="list-text">節點池：專用 Novus Data Director、命名空間和 KVS</block>
+  <block id="e80fdbeed6434a55cbf57b9e1b0c298e" category="list-text">每個租戶的身分供應商與加密金鑰管理</block>
+  <block id="ff81abac1f3b6718072116e5cff90a4b" category="list-text">租戶專用的資料伺服器</block>
+  <block id="233798820adbeaf0195dbaceeeb6d29a" category="paragraph-title">Novus 叢集的最大儲存容量是多少？</block>
+  <block id="6ff051e4bbb7af6eb5ea37f6d246a729" category="paragraph">Novus 的初始版本最多支援 600 個 AFF A90 HA 配對（系統）。叢集的總儲存設備限制取決於所用磁碟機的容量。</block>
+  <block id="4a18895b0107bfce7384fff1ad977c03" category="paragraph-title">中繼資料如何在 Novus Data Directors 之間進行分割與保護？</block>
+  <block id="8a6609496f78e11d36cd0e77a703e0fb" category="paragraph">中繼資料在節點群組之間進行分片，並在每個節點群組內進行三重複製。一個節點群組包含三個 Data Directors ，這就是為什麼中繼資料階層總是以三的倍數擴充的原因。分片是按鍵範圍進行的——例如，一個節點群組包含鍵 A 到 N ，另一個節點群組包含 M 到 Z ——因此，隨著節點群組的增加，中繼資料表會分割到更廣泛的集合中。</block>
+  <block id="f8bceaee291b9ec78ca55a2641d76b9d" category="paragraph-title">現有的 ONTAP AFF A90 叢集能否重新利用並用於 Novus？</block>
+  <block id="097d0248cd331de8062669401368ed87" category="paragraph">否。現有的 ONTAP 控制器無法重新利用或升級以用於 Novus 部署。您必須為 NetApp Novus 購買新的 AFF A90。</block>
+  <block id="2669b9f89cb83040a074375a68bdf64b" category="summary">Novus 儲存系統可以根據您的效能和容量需求，部署在多種不同的組態中。以下是一個簡單的部署範例。</block>
+  <block id="73035894d61f113f345567102bfc18b0" category="doc">Novus 儲存系統部署範例</block>
+  <block id="5ba1abc9e3c80faee7087878221b6b1b" category="paragraph">Novus 儲存系統可以根據您的效能和容量需求，部署成多種不同的組態。以下是一個使用兩張圖的簡單範例。</block>
+  <block id="4cc4075604529a747e3dfdfb88328789" category="section-title">儲存叢集連線</block>
+  <block id="55e90b5559b8c82d92e8c26030f37095" category="paragraph">下圖展示了 Novus 部署所需的典型儲存系統網路連線。</block>
+  <block id="992248864426ba7b9185d34a6637ae2e" category="inline-image-macro">Novus 部署 1</block>
+  <block id="9760133cf6b0a9e315c42b3790586fd7" category="paragraph"><block ref="9760133cf6b0a9e315c42b3790586fd7" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="c2125589d390394e242469a75e76850e" category="section-title">高效能儲存設備（HPS）網路架構</block>
+  <block id="7bf83157515ebed19ee6f28eaec78ced" category="paragraph">部署 1024 個 GPU 需要總共三套適用於 NetApp Novus 儲存系統的 AFF A90 和三台 Novus Data Director （NDD） 伺服器，以滿足目前世代 GPU 的標準效能要求。下圖展示了此組態以及適用於此規模系統的相關 HPS 網路架構。</block>
+  <block id="8997a29a6b890194fcf5f05fbaff590a" category="inline-image-macro">Novus 部署 2</block>
+  <block id="069844d5e0546fac6ef6bb5af6493831" category="paragraph"><block ref="069844d5e0546fac6ef6bb5af6493831" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="a084a68e59454f6f722f19c9fceacd65" category="summary">NetApp Novus 是一款功能強大的新型儲存系統，專為滿足大規模人工智慧的需求而打造。它將 NetApp 在企業儲存設備方面的經驗擴展至訓練與推論所需的極高效能基礎架構。了解其管理結構與組態選項，對於有效管理與實現最佳效能至關重要。</block>
+  <block id="84e390f3d8c550024430346187897ee5" category="doc">了解 Novus 儲存系統</block>
+  <block id="1dc296778ef9129dd622258befb38f28" category="paragraph">NetApp Novus 是一款功能強大的儲存系統，專為滿足大規模 AI 的需求而打造。它將 NetApp 在企業儲存設備的經驗擴展到訓練和推論所需的高效能基礎架構。了解其管理結構和組態選項對於有效管理和最佳效能至關重要。</block>
+  <block id="3b878279a04dc47d60932cb294d96259" category="section-title">概況</block>
+  <block id="cce4a64880bdef067589ead78cd97183" category="paragraph">NetApp Novus 是一款橫向擴充的檔案儲存設備系統解決方案，專為滿足現代 AI 工作負載所需的處理量和規模而設計。它將許多獨立的 ONTAP 儲存設備叢集結合到命名空間中，用戶端將其視為一個檔案系統。Novus 建構於平行 NFS（pNFS）之上，可將中繼資料與檔案資料分隔。專用的中繼資料服務負責管理命名空間，而儲存設備叢集則平行地直接向用戶端提供檔案資料。這消除了單一儲存設備叢集的處理量上限，不再限制系統交付資料的速度。</block>
+  <block id="e3f903305d24aea914ebcfd39d4a704d" category="paragraph">Novus 部署可以透過新增儲存設備叢集輕鬆擴充。每個新叢集都會將其全部頻寬和容量新增至命名空間，因此隨著系統規模的成長，總處理量也會增加，而無需重新掛載用戶端或進行中斷性的重新平衡。中繼資料服務與資料伺服器獨立擴充，因此您可以擴充命名空間大小和中繼資料效能以符合工作負載。Novus 的設計是讓每個儲存節點以全速運作，並在大規模環境下將元件故障視為例行且不中斷的情況。主要目標是即使系統規模成長至非常龐大，仍能保持資料流向運算。</block>
+  <block id="a56b3bb96bc48a5b57bbf054086c6c51" category="paragraph">用戶端使用標準的 NFS 用戶端，這使得 Novus 能夠輕鬆適應大型 GPU 和運算叢集。此外，Novus 具備多租戶特性，因此一個部署可以主機多個隔離的客戶或工作負載，每個都擁有自己的分隔命名空間。它也建構在 ONTAP 獲證實的資料管理員和保護之上。對客戶而言，這意味著儲存設備能讓 GPU 保持忙碌，透過從每個節點獲得更多效能來降低基礎架構成本，並在命名空間中支援非常大的資料集。</block>
+  <block id="fb2463bfe2dcaa5ca6651a285822fb0c" category="paragraph">Novus 可以協助大規模執行 AI 和其他資料密集型工作負載的組織。這通常包括新型雲端、GPU 即服務供應商、主權雲端、超大規模雲端供應商，以及執行 AI 訓練和推論的大型企業和研究機構。Novus 可為任何使用高效能運算或媒體處理、需要每秒數 TB 處理量，並希望在運算的同時擴充儲存設備的客戶帶來優點。</block>
+  <block id="396f0fa55d99dd1070a3f9192253ba11" category="section-title">系統設計原則</block>
+  <block id="c1bf9bbb5761f10e614af8b39c0eaa7e" category="paragraph">Novus 的設計和建造基於幾個核心原則。這些底層架構選擇驅動了其效能、擴充性和彈性。這有助於需要高效能儲存設備、能夠充分利用 GPU 資源並降低基礎架構成本的客戶。</block>
+  <block id="d8ae7fa000beb8aa5e4a17e722c3bc25" category="list-text">支援百億億次級運算的儲存設備</block>
+  <block id="e77c2f9d751a63ceb1dbb8301f04bfe6" category="list-text">Novus 的設計旨在成為支援 Exascale 的軟體定義儲存基礎堆疊。它將水平擴充的 pNFS 中繼資料伺服器與分隔且解構的資料伺服器結合。</block>
+  <block id="b72dba02dd916467665190bb29cfd2f2" category="list-text">處理量超出傳統 ONTAP 叢集限制</block>
+  <block id="0034f2ac15fb7ab94633f497ee1f43c6" category="list-text">傳統上，單一 ONTAP 叢集的處理量上限是固定的，由其控制器數量和互連頻寬決定。AI 訓練和推論所需的處理量是單一 ONTAP 叢集無法達到的。</block>
+  <block id="cdea4f3a2d5ff68f9d4db2936937cea0" category="list-text">透過新增叢集來擴充</block>
+  <block id="51758880280429d6a30d78f0e32a426a" category="list-text">Novus 將多個獨立的 ONTAP 叢集（每個叢集最小可包含一個 HA 配對）合併到一個命名空間。每個新叢集都會貢獻其全部頻寬，因此總處理量呈線性成長。用戶端無需重新掛載，機組也無需重新平衡。</block>
+  <block id="0755e8892a9b71a403544266cd67100b" category="list-text">可獨立擴充的中繼資料</block>
+  <block id="9c0e1e07c28a07813a67f10d831d48ea" category="list-text">中繼資料服務階層和分片中繼資料儲存均可從 1 個成長到超過 1,000 個執行個體。中繼資料容量和請求速率與使用的資料節點數量無關。</block>
+  <block id="9bbaa57b5622a2e30d1e3ded14d75578" category="list-text">線速資料節點</block>
+  <block id="64afce942600ea951f92f2e2a3367a12" category="list-text">每個資料節點的讀取應以 NIC 全速運作，寫入應以 NVMe 全速運作。任何未使用的每節點處理量只會變成額外的硬體和成本。</block>
+  <block id="15f7ab55207219b0744b7800cf3bce74" category="list-text">彈性是主要的設計限制</block>
+  <block id="fa985af1482c7f5b083eb335b36cea6d" category="list-text">在擁有 1,000 個或更多儲存節點的規模下，故障並不罕見。彈性是首要的設計限制，而不是營運上的事後考量。</block>
+  <block id="7a82daa63e66d18705842b20ebe6e16c" category="section-title">網路檔案系統 (NFS) 實作</block>
+  <block id="0762a6cd974851da9de3df7c27f5e3d9" category="paragraph">Novus 是網路檔案系統（NFS）協定的軟體定義實作。它依賴 NFSv4（特別是平行 NFS（pNFS）擴充）來分割中繼資料和資料路徑。用戶端可以使用標準 NFS 用戶端透過 NFSv4 存取 Novus Data Director（NDD），同時使用 NFSv3 直接存取 ONTAP 資料伺服器上的資料。</block>
+  <block id="edc3b0f9843bf446907c74443f558452" category="section-title">平行網路檔案系統（pNFS）</block>
+  <block id="7346528094de8a2516e88943d7ddf75a" category="paragraph">並行 NFS (pNFS) 是 NFSv4.1 中引入的一項功能，它將檔案中繼資料管理與檔案資料存取分隔。NFS 伺服器處理中繼資料操作，並向用戶端提供檔案資料儲存位置的資訊。用戶端隨後可以直接存取專用儲存設備和資料伺服器上的資料，而無需將所有讀取和寫入操作都傳送到單一伺服器。</block>
+  <block id="ff563330f23b190889f5960de8b3c51e" category="paragraph">NFS 伺服器提供一個佈局，用於描述每個檔案的資料排列方式以及用戶端如何存取這些資料。根據佈局和儲存組態，用戶端可以並行與一個或多個資料伺服器通訊。這可提高資料傳輸效能，並降低中繼資料伺服器的資料處理負載。</block>
+  <block id="22134934a79f3bf7daa0edf44ee1518f" category="paragraph">pNFS 支援多種佈局類型，包括檔案、區塊、物件和靈活檔案。每種類型都描述了將檔案資料對應到基礎儲存設備的不同方式，以及用戶端存取資料的相應方式。Novus 使用靈活檔案佈局。</block>
+  <block id="f9351340d3e59272c0a88862c39c3c1e" category="paragraph">pNFS 靈活檔案佈局是最近新增的佈局選項。它提供靈活的以檔案為基礎的佈局，可描述儲存在多個資料伺服器上的資料，並支援鏡射複本。用戶端使用佈局資訊來選擇適當的資料伺服器路徑以進行存取。這可讓部署根據儲存組態和工作負載要求來調整資料放置與存取行為。</block>
+  <block id="4e5ab91395a55ff39c56f0429860b71b" category="section-title">主要元件</block>
+  <block id="71ea50f58624c9a8e3bb006b7f6c99de" category="paragraph">Novus 有兩個主要元件，這些元件是建構在 pNFS 標準與 NetApp 的企業儲存設備專業知識之上。</block>
+  <block id="18f20de9fe1eedaeaa192ebc886ac54f" category="list-text">ONTAP 資料伺服器</block>
+  <block id="433c37725f317b7540178f2e865fc6ac" category="list-text">ONTAP 資料伺服器實作了 Novus 資料平面。它儲存檔案資料並將其提供給 NFS 用戶端。一個 Novus 命名空間可以將其檔案資料分散在多個 ONTAP 叢集上，而一個 ONTAP 叢集可以服務多個命名空間。</block>
+  <block id="eaaa04e22c2ab5544674a11758faf0e8" category="list-text">Novus Data Director（NDD）</block>
+  <block id="917e1cead3bddb81bd3b50ab3ff55b15" category="list-text">Novus Data Director 提供 Novus 中繼資料平面。它管理命名空間中繼資料，處理用戶端的中繼資料操作要求，並為用戶端提供描述檔案資料在 ONTAP 叢集中儲存位置的配置。用戶端使用具備 pNFS 的 NFSv4.2 與 NDD 互動，而實際的檔案資料則直接從 ONTAP 存取。</block>
+  <block id="7801aabb25f022a608e31a0494f3bfb3" category="inline-link-macro">Novus 架構</block>
+  <block id="2a860046fc9aa89fec212c1a00c5376c" category="paragraph">請檢閱 <block ref="bca9bed85f55b2a9966229f89c3a23ff" category="inline-link-macro-rx"></block> 以取得有關這些元件及其如何協同運作的詳細資料。</block>
+  <block id="ec278262dc4750d3ab885db3e6b53fad" category="section-title">其他技術和概念</block>
+  <block id="6e326bd7c7ea0b3a2171f0fca44b2e65" category="paragraph">還有幾個與 Novus 及其底層技術相關的概念。</block>
+  <block id="b3ba0fe968ce39dcfc6fe8cc0f1b02da" category="list-text">命名空間</block>
+  <block id="f4b3a940c31d4e49db53b67e4b7344ee" category="list-text">命名空間是一種邏輯結構，用於組織和識別資源，允許在定義的範圍內一致地參照這些資源。在 NFSv4 中，命名空間是呈現給用戶端的檔案和目錄階層結構；它提供了匯出檔案系統的統一檢視，用戶端可以使用路徑進行導覽。每個 NDD 命名空間都有自己的中繼資料伺服器執行個體。</block>
+  <block id="43db2a9bc6b7310c67fd6873bb6ca7a4" category="list-text">聯邦</block>
+  <block id="567ba6bb9780d0358ad99faac6077fb5" category="list-text">聯盟是一種將獨立系統連接起來的技術，使它們能夠在保持各自獨立代管的同時協同工作；它可以應用於身分、應用程式服務、網路、資料庫和其他資源。當與資料供應商結合使用時，聯盟可讓使用者或應用程式透過統一的介面存取來自多個資料來源的資料，同時供應商保留對其資料的控制——這支援了互通性，並減少了集中化或複製資訊的需求。</block>
+  <block id="2b3ea8c2ac323f736480d2b3a6baf7e4" category="list-text">分片</block>
+  <block id="6ec2bc21327628241a0cedbb4621f180" category="list-text">分片是一種將資料庫資料分割到多個伺服器上的技術，每個伺服器儲存和處理一部分資料。它透過分散儲存設備和查詢負載來提高容量和效能。</block>
+  <block id="6cb99182f716fc822a12edd05ffd39bb" category="list-text">邊界閘道協定</block>
+  <block id="7e088054248020b7b3af81d7f540a163" category="list-text">邊界閘道協定 (BGP) 是一種路由協定，用於在自治系統（即構成網際網路的網路）之間交換可達性資訊，並使用路由原則和屬性選擇路徑。Novus 依賴 BGP 來支援其多租戶架構。</block>
+  <block id="97918895159c1e7defef81180b7fa3db" category="list-text">易擴充的分散式中繼資料儲存庫</block>
+  <block id="afd17178e34e0b5ac01eae548ddb1b3c" category="list-text">易擴充的分散式中繼資料儲存系統是管理跨多個節點之中繼資料的系統，可確保高可用度、容錯能力和有效率的存取。在 Novus 中，Novus Data Director（NDD）實作了易擴充的分散式中繼資料儲存系統（或簡稱 _中繼資料儲存系統_），以處理命名空間中繼資料，並為用戶端提供存取檔案資料的配置。</block>
+  <block id="30f60d67f457bb040dffde52197a54da" category="section-title">相關資訊</block>
+  <block id="e3e20b328871eb15b0f991c9d9b602e5" category="inline-link">RFC 8435：平行 NFS （pNFS） 靈活檔案佈局</block>
+  <block id="683cfca95420311b20eaf301b6c39149" category="list-text"><block ref="683cfca95420311b20eaf301b6c39149" category="inline-link-rx"></block></block>
+  <block id="1d343564cb9e2afdcf80e6f98eb4e07d" category="inline-link">RFC 8178：NFSv4 擴充和次要版本規則</block>
+  <block id="5a401aaebd2a0cb7932efa2845408068" category="list-text"><block ref="5a401aaebd2a0cb7932efa2845408068" category="inline-link-rx"></block></block>
+  <block id="26c39d0adfa36a44f9946d08971693be" category="inline-link">RFC 8881：網路檔案系統（NFS）版本 4 次版本 1 協定</block>
+  <block id="d8023d4877c353d5e7fd12805bd4423c" category="list-text"><block ref="d8023d4877c353d5e7fd12805bd4423c" category="inline-link-rx"></block></block>
+  <block id="224d0fd2fc3764f64d513cd83eba38c7" category="inline-link">RFC 7862：網路檔案系統（NFS）版本 4 次版本 2 協定</block>
+  <block id="1845814b98136a2d15254aa757e22815" category="list-text"><block ref="1845814b98136a2d15254aa757e22815" category="inline-link-rx"></block></block>
+  <block id="57cf9865afb74c46569ca25524642533" category="summary">Novus 架構由 Novus Data Director（NDD）和 ONTAP 資料伺服器的執行個體組成。ONTAP 資料伺服器支援資料路徑，而 NDD 則透過 Parallel NFS（pNFS）管理中繼資料和用戶端存取。</block>
+  <block id="6398e7f4abf482b17972a25f35f3c004" category="doc">Novus 儲存系統架構</block>
+  <block id="5dac09461534086ea3d9d6360aa1c860" category="paragraph">資料伺服器是專為 Novus 建置的 ONTAP 叢集。它們實作 Novus 資料平面，儲存檔案資料並將其提供給 NFS 用戶端。一個 Novus 命名空間可以將其檔案資料分佈在多個 ONTAP 叢集上；一個叢集可以服務多個不同的命名空間。這種靈活度可藉由視需要新增資料伺服器，來增加容量與效能。</block>
+  <block id="abe3373cc8ef939fbfdc6949f08b6f76" category="paragraph">用戶端使用標準的 NFS 用戶端存取 ONTAP 資料伺服器，無需自訂的 NetApp 軟體。在用戶端從 Novus Data Director 取得檔案配置後，它可以透過 NFSv3（並可選擇透過 RDMA）直接在 ONTAP 資料伺服器上讀取和寫入檔案資料。大量資料絕不會通過 Novus Data Director，因此資料流量會在資料伺服器之間平行傳輸。</block>
+  <block id="b3dc264a33bb985fc505f1536d237b49" category="paragraph">資料伺服器不參與管理命名空間。它們將每個檔案的資料作為後端檔案儲存在 ONTAP 磁碟區中。ONTAP 資料伺服器不維護 Novus 命名空間中繼資料，例如目錄樹或檔案在資料伺服器之間的條帶化方式。</block>
+  <block id="262b8b361e8ef950b3378b9b626c2fe4" category="paragraph">適用於 NetApp Novus 的 AFF A90 是專為執行 ONTAP 的 Novus 所打造的 AFF A90 版本。其特點包括：</block>
+  <block id="29734b1e97e6a7d798ed948f394323f9" category="list-text">額外的雙 NVRAM 卡</block>
+  <block id="ab708d2d36bd733efdff9bf0fb28993c" category="list-text">高頻寬網路介面卡</block>
+  <block id="6896d1515a3999ac7d31ca541034f0ed" category="list-text">設定為標準 ONTAP HA 配對</block>
+  <block id="1d5c345e7e7e24044b3f31805362cf7c" category="list-text">使用 RAID-DP 或 RAID-TEC 保護資料。</block>
+  <block id="7757e4ace5e1553410d74316b62ef89d" category="paragraph">標準 ONTAP 叢集無法作為 Novus 資料伺服器；僅支援專為 Novus 建置的平台。</block>
+  <block id="4227331a109e4a12d9454a0e24ef8832" category="section-title">Novus Data Director</block>
+  <block id="844b1e067078fa01806c6815dcc1e5c4" category="paragraph">Novus Data Director (NDD) 是 pNFS 架構中的中繼資料伺服器 (MDS) 角色的一種實作，並提供 Novus 中繼資料平面。_MDS 主機_ 是一部執行 Linux 以及 MDS 協定服務和中繼資料儲存區的實體伺服器。</block>
+  <block id="add452f0041bbcae103c39466f9361aa" category="paragraph">NDD 將每個命名空間作為單一檔案系統呈現給用戶端。它擁有命名空間中繼資料：檔案和目錄、檔案屬性、每個檔案資料儲存位置的對應，以及協調用戶端存取所需的協定狀態。用戶端透過其虛擬 IP 位址裝載命名空間，並使用具有平行 NFS（pNFS）的 NFSv4.2 與 NDD 通訊。NDD 處理所有中繼資料操作，例如查閱、檔案建立和屬性變更。當用戶端開啟檔案時，NDD 會為其提供 pNFS 靈活檔案配置，告知用戶端哪些資料伺服器保存檔案資料。然後，用戶端可以直接與 ONTAP 資料伺服器進行讀取和寫入；NDD 位於中繼資料路徑中，但不在資料路徑中。</block>
+  <block id="340d58c1959c2c949a557cd805569263" category="paragraph">NDD 實作為軟體，在至少三台專用伺服器的叢集上執行。它將中繼資料伺服器程序與複寫的分散式資料庫結合，該資料庫將命名空間中繼資料儲存在加密的本機儲存設備上。每個命名空間都在其中幾台伺服器上執行自己的中繼資料伺服器程序。所有運作正常的伺服器都會發布命名空間的虛擬 IP 位址，這會分散用戶端負載，並讓用戶端進行容錯移轉而無需重新裝載。由於權威中繼資料儲存在複寫的資料庫中，因此伺服器即使發生故障並重新啟動，也不會遺失命名空間狀態。</block>
+  <block id="19d2081a074b45ead1a875d093f20e08" category="paragraph">ONTAP 叢集上的資料放置是由 NDD 所控制。它會維護資料伺服器的登錄檔，使用輕量級 NFS 探測來確保每台資料伺服器都可用，並追蹤每台伺服器上的可用容量。建立檔案時，NDD 會選擇資料伺服器，透過 NFS 建立後端檔案，並記錄其位置。如果資料伺服器變得無法使用，NDD 會停止在該處放置新資料，並撤回指向該處的用戶端配置。</block>
+  <block id="15a576377533d9c92e21e7779b573599" category="section-title">Novus 部署</block>
+  <block id="969436d3093ede333ae168004b0595f3" category="paragraph">下圖從高階層級展示了典型的 Novus 部署。值得注意的方面包括具有多個 Novus Data Directors 和 ONTAP 資料伺服器節點的命名空間。此架構提供高可用度和低延遲，以支援後端 GPU 伺服器。</block>
+  <block id="4b7c1627fd35a8830d7d2c5a10b4d709" category="paragraph"><block ref="4b7c1627fd35a8830d7d2c5a10b4d709" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="df24b5171a05e7d224bc6ffb72a52962" category="summary">您應該了解 Novus 環境及其處理過程的幾個重要方面。</block>
+  <block id="067f30e2321a6b32de622bfdadefb425" category="doc">Novus 儲存系統環境及處理</block>
+  <block id="4c3aa44c7ffe90542611736ad836a238" category="section-title">Novus Data Director 與 ONTAP 資料伺服器內部通訊</block>
+  <block id="b95aabb5777e63df44b17e9615fd17b1" category="paragraph">Novus Data Directors 與 ONTAP 資料伺服器通訊，以支援檔案存取和管理。其中大部分通訊由 NDD 發起，而不是由 ONTAP 伺服器發起。</block>
+  <block id="fb317e403279651c17b57d9410a33108" category="section-title">ONTAP 資料伺服器探索</block>
+  <block id="9dab92a6c10e53b458ff7b5acd4c11f2" category="paragraph">Novus Data Directors 需要探索有哪些資料伺服器可用。ONTAP 從不主動與 Novus Data Director 進行通訊。營運者或工具會透過在啟動時使用的<block ref="83281a38646516af2d9a9d99dd333845" prefix=" " category="inline-code"></block> 組態檔來註冊每個資料伺服器；也可以使用命令<block ref="aa7334da829d5d73f1695920695480b4" prefix=" " category="inline-code"></block> 手動新增資料伺服器。每個資料伺服器在分散式中繼資料儲存區中都以一個資料列表示，包含其主機、匯出、連接埠、狀態和容量。</block>
+  <block id="f3d46806d1b2260acec6a3d19fa52b4e" category="section-title">ONTAP 資料伺服器可用度</block>
+  <block id="cfd19b34b2fb1b2d359ceef808816169" category="paragraph">有幾種程序可以用來確定每個 ONTAP 資料伺服器的可用度。</block>
+  <block id="83622997d22f5f18b9b09bd364cb673e" category="list-text">心跳</block>
+  <block id="83349a612b7d8312a451c8b34f381038" category="list-text">MDS 透過 TCP 向每個線上資料伺服器發送 NFSv3 NULL RPC 呼叫。預設情況下，它每 5 秒使用心跳訊息執行一次此操作。</block>
+  <block id="387cc1dc754d1c6aecd9985636e56d23" category="list-text">離線</block>
+  <block id="9b88b83eefd57ec79e4b0812fec1989c" category="list-text">連續發生一定次數的故障後，資料伺服器會被標記為離線。MDS 會停止將新檔案放置於其上，並通知用戶端歸還指向它的佈局。</block>
+  <block id="4c9c10bd1e5d6ea2cc927c5cecafa351" category="list-text">回來</block>
+  <block id="ac2be31b6dad5d8490b20119c10cfd48" category="list-text">在連續多次成功的探測後，它會恢復線上。冷卻期會阻止它來回切換。</block>
+  <block id="4f09617a0d0425364705ca49fa432aad" category="list-text">用戶端錯誤不算在內</block>
+  <block id="22b4455a82198d391f20acfdba1f53f8" category="list-text">當用戶端報告錯誤時，只會記錄下來。ONTAP 資料伺服器健全狀況僅由探測決定。</block>
+  <block id="52b918d1f31e3257e61adbbb0e0a4829" category="list-text">ONTAP 容錯移轉是不可見的</block>
+  <block id="3ac5d75dd1f2aff51ad8c12b5e1a7ca2" category="list-text">如果 ONTAP HA 配對發生接管，MDS 只能透過偵測逾時來察覺。</block>
+  <block id="9648cd08e415897e1c52a6de9f60258a" category="section-title">ONTAP 資料伺服器資料內容</block>
+  <block id="317af1a9720679746bbbcd3a15f1294a" category="paragraph">NDD 不會詢問 ONTAP 它儲存了什麼。它已經知道了，因為它建立了每個後備檔案：</block>
+  <block id="281180ff46a93cd63646c306eacb2458" category="list-text">當建立檔案時，MDS 會選擇資料伺服器，在這些伺服器上建立後端檔案，並將結果儲存到分散式中繼資料儲存區的等量磁碟區對應表中。等量磁碟區對應表記錄了每個等量磁碟區和鏡射分別由哪個資料伺服器和 NFS 檔案控制代碼保存。</block>
+  <block id="a5a6be3a47b0f8aac382254c456512e3" category="list-text">ONTAP 上的後端檔案在 NDD 中具有特定的名稱格式。</block>
+  <block id="6ac439a0281ff3d06c7d477b7df9431b" category="list-text">容量是 NDD 針對每個已裝載的匯出，使用 statvfs() 從 ONTAP 讀取的唯一操作值。</block>
+  <block id="02199364ea1025a345eeeec8efa006c2" category="list-text">檔案大小未根據 ONTAP 進行驗證。它是由用戶端的佈局提交所決定。</block>
+  <block id="004238df02d138a0bc4de2239fbdb867" category="section-title">NDD 叢集的高可用度與彈性</block>
+  <block id="749d25be3bbe1e0288175d1788e12dd6" category="paragraph">以 Novus Data Directors 為核心的中繼資料平面確保了系統的高可用度和彈性。</block>
+  <block id="a09c4080507bf2aa1c48bb2dd627b314" category="section-title">叢集設計</block>
+  <block id="05bdc5e1d582231fc909c611fa904739" category="paragraph">Novus 使用多主機叢集來確保 NDD 服務的高可用度和容錯能力。</block>
+  <block id="88f2ef300bed6a97a6996812cef84033" category="list-text">三台主機，三個故障網域</block>
+  <block id="8cd795e1895b6a7adc4592fa8c5e392a" category="list-text">最小的 NDD 叢集是由部署在分隔伺服器上的三台實體主機或虛擬機器（VM）組成。每台主機執行一個 MDS 程序和一個中繼資料儲存節點。此叢集的設計可承受一台主機的遺失。</block>
+  <block id="8328deeae9c1133a717dc0b9baf7ed18" category="list-text">所有副本均提供服務</block>
+  <block id="2555e79124e86f65b8d423018c63d770" category="list-text">每個 MDS 複本同時處理用戶端，沒有任何複本被指定為待命模式。所有健全的複本都會透過 BGP 通告相同的 VIP。由於單靠 BGP 本身的計時器並非完全可接受的容錯移轉機制，因此需要 BFD（快速連結故障偵測）。複本僅在其 NFS 服務、閘道和中繼資料儲存連線均已準備就緒，可處理用戶端時，才會通告 VIP。</block>
+  <block id="70fde657046d813243fa244d73767622" category="list-text">中繼資料複寫</block>
+  <block id="d5263a3c9c80994a957b90e265f45e4b" category="list-text">分散式中繼資料儲存區會保留三個同步複本。仲裁器會選擇變成無法使用，而不是讓雙方同時寫入，藉此防止發生分割腦情況。</block>
+  <block id="1e9da5a08664f9f16e4ceed6d4875a28" category="list-text">重新啟動是安全的</block>
+  <block id="51c0c113611246c1174fa0d0d95c8bf3" category="list-text">MDS 流程本身不保存任何狀態；分散式中繼資料儲存區保存權威中繼資料。</block>
+  <block id="eaf4c4ddc21bf0f1edade472e923a1f5" category="section-title">限制與注意事項</block>
+  <block id="9a015298a58b38114a68c34e922c461d" category="paragraph">您還應感知以下限制和注意事項：</block>
+  <block id="fa12fd5c6944884f351dfc30615a73a6" category="list-text">子樹所有權不會自動容錯移轉。命名空間可以分割為多個子樹，每個子樹由一個 MDS 擁有。如果某個所有者發生故障，即使 VIP 已經遷移，其子樹也會一直處於掛起狀態，直到所有者恢復為止。</block>
+  <block id="bfe5026f08754ffe2fa5eb9a3a586c67" category="list-text">一台主機故障會影響該主機上的所有租戶，因為每個租戶在每個主機都有一個副本。</block>
+  <block id="a4b6c16dc63a1380be4a9c18f2a4894b" category="list-text">用戶端必須裝載 VIP，而不是主機 IP。否則，用戶端無法容錯移轉。</block>
+  <block id="44b47d6016953ad319f4fc3107d7e699" category="list-text">硬裝載在恢復期間可能會阻塞。阻塞的裝載並不代表資料遺失。</block>
+  <block id="10194deb5ecf48e83e20efe587cd3538" category="list-text">務必一次對一個複本執行維護。先將複本從 VIP 中移出並將其排空。</block>
+  <block id="d70a32ab91e13d5405a25beff90b23f8" category="summary">您應該感知 Novus 的要求，這些要求通常分為三類。</block>
+  <block id="d6bad7f9eb22c7c75e842e3350cc7a47" category="doc">Novus 的要求</block>
+  <block id="a104bb88e3775e12cef6be6b03a095d9" category="admonition">此外，請審查 NetApp Hardware Universe 和互通性對照表工具中的產品要求和限制，以取得更多資訊。</block>
+  <block id="80137df58a946ee06ce041ff97ffa01c" category="paragraph">Novus 使用的 ONTAP 資料伺服器有一些要求和限制。在初始產品版本中，它是一個基於 ONTAP 的 AFF 平台，並針對 Novus 進行了硬體增強，同時軟體和組態也受到限制。在產品發表時，支援的設計方案有意進行了限制，並明確列出了主要要求和限制。</block>
+  <block id="0412c8fc8fdf62a908f6df80191c9797" category="list-text">適用於 NetApp Novus 的 AFF A90</block>
+  <block id="78ad06512c37018c753d3b8696262914" category="list-text">這是一個專為 Novus 配置的 AFF A90 系統，用作 Novus 部署中的 _ONTAP 資料伺服器_。每個用於 NetApp Novus 的 AFF A90 都是一個雙節點、無交換器式 ONTAP HA 配對，具有雙 NVRAM 和 400GbE 主機連網。</block>
+  <block id="19d3ac248b5c90139734c975779a07fc" category="list-text">ONTAP 詳情</block>
+  <block id="57b88125c68ea728d9c4a56530948ea3" category="list-text">Novus ONTAP 資料伺服器執行自訂的 ONTAP 9.19.1 版本。</block>
+  <block id="0b9c6eef4e3d3a222eb04e910d252339" category="list-text">授權</block>
+  <block id="0cfd223d986e720ebc66e8922ee80fbe" category="list-text">Novus 使用 ONTAP One。無需額外授權。</block>
+  <block id="62729d45015204d3c18b606e8b130fba" category="list-text">NVRAM 與基礎硬體</block>
+  <block id="19df370f56ca362e0f12a957c2f24e3d" category="list-text">ONTAP 資料伺服器需要兩張 NVRAM 卡，而非標準的單卡組態。系統必須使用 Novus 硬體建構的 AFF，其中包括用於識別雙 NVRAM ONTAP 資料伺服器版本的出廠組態。</block>
+  <block id="6fdb75d7463ed3b21de808a4997142a6" category="list-text">網路硬體</block>
+  <block id="d382787d6a25ca6ebe3e0120a0e69179" category="list-text">ONTAP 資料伺服器需要支援 400G 前端、400G HA 後端對後端和 100G 叢集後端對後端連線的 CX-7 網路卡。</block>
+  <block id="f23eb97e49afc006ec38a2844e5d2d9c" category="list-text">叢集大小和 HA</block>
+  <block id="5bc926c2e260a7d4cae7682f7a9f3805" category="list-text">支援的 ONTAP 資料伺服器部署是單一 HA 配對，實作為雙節點無交換器式叢集。</block>
+  <block id="df926542d1d5a9624603245475e2182a" category="list-text">SVM 要求</block>
+  <block id="9f042b7e4e7ab06ad0d8ac3c0161e928" category="list-text">每個叢集僅支援一個資料 SVM。</block>
+  <block id="9985b4390c40137573e6da05caf85874" category="list-text">傳輸協定</block>
+  <block id="8f98f9138ea133966cc3046379b7caa5" category="list-text">ONTAP 資料路徑僅支援 NFSv3。在初始版本中，ONTAP 資料路徑不支援其他協定（NFSv4、SMB、S3、SAN 協定）。</block>
+  <block id="41fd49de9a67d9c0c7a368dfec87cf55" category="paragraph">Novus Data Director (NDD) 是並行 NFS (pNFS) 架構中定義的中繼資料伺服器 (MDS) 實作。它是在正確設定的伺服器上執行的軟體定義套件。</block>
+  <block id="ab89730b1c0ddbc96294317b88683dd7" category="admonition">受支援的部署至少需要三個 Novus Data Directors。每個都必須位於分隔的故障網域中，以確保高可用度和容錯能力。請聯絡您的 NetApp 帳戶團隊，以確定適合您環境和工作負載的 Novus 系統專用 AFF A90 和 NDD 伺服器的正確數量。</block>
+  <block id="5f4e9c328b9900db18c9c15431444402" category="list-text">主機平台總結</block>
+  <block id="f6b126dfffe01c1d4e08552b0e457433" category="list-text">客戶或合作夥伴提供的伺服器符合 NetApp Novus 硬體和韌體組態要求。主機需執行 RHEL 9，並配備採用 RAID1（2 個磁碟機）或 RAID10（4 至 12 個磁碟機）的 NVMe 磁碟機。</block>
+  <block id="b6406c75c0350aec23c47fee1ee2a193" category="list-text">Linux 和 NFS</block>
+  <block id="7151cfccfe49d166eb7ed1b2a3e0a542" category="list-text">Red Hat Linux 9.8 搭配 NFSv4（v4.2）；必須啟用並正確設定 pNFS。</block>
+  <block id="407b3fa32a9da4d905f9bcac5ca88dd0" category="list-text">最小叢集部署</block>
+  <block id="371667d4c676e528821c40011ab19822" category="list-text">三個 Novus Data Directors 位於三個分隔的故障網域中，至少支援一個 ONTAP HA 配對。每個租戶都有自己的資料庫叢集，其中包含三份資料副本（每台主機上一份）。</block>
+  <block id="a5fa5746370b608090b994a97b49e98b" category="list-text">網路</block>
+  <block id="09c0693af0c4d2ca6fffac5a6cfc15c6" category="list-text">每個租戶在自己的 VLAN 和 VRF 中都是隔離的。</block>
+  <block id="8677447f85f9fe9f64b0a1fdc8257df7" category="section-title">Novus 用戶端</block>
+  <block id="a0313a5eee50de66036769f364a3da54" category="paragraph">使用 Ubuntu 24.04 及更新版本以及 Red Hat Linux 9.8 及更新版本隨附的標準 NFS 用戶端，可支援 NFS 靈活檔案佈局。對於採用等量磁碟區的靈活檔案佈局，僅支援 Ubuntu 26.04 上的 NFS 用戶端。</block>
+  <block id="e1255e2b38f609706d5012298e1d8572" category="list-text"><block ref="e1255e2b38f609706d5012298e1d8572" category="inline-link-macro-rx"></block></block>
+  <block id="e5e09031843479ef9ef8cbbd4c2f404c" category="inline-link">NetApp Hardware Universe</block>
+  <block id="4c1c93397a0ad82f0b80502a6c7c0799" category="list-text"><block ref="4c1c93397a0ad82f0b80502a6c7c0799" category="inline-link-rx"></block></block>
+  <block id="918d32b75f0ab883abba3a8dc0c3ae8d" category="inline-link">互通性對照表工具</block>
+  <block id="1348884cba210fd3710a88c66a82ead4" category="list-text"><block ref="1348884cba210fd3710a88c66a82ead4" category="inline-link-rx"></block></block>
+  <block id="8bbb4bcec95e49c78db0a96031291796" category="summary">您也可以存取其他資源來幫助管理和支援 Novus，並了解更多關於 ONTAP 及相關 NetApp 產品和服務的資訊。</block>
+  <block id="f6e049d51130319c9676fa72ba222714" category="doc">Novus 儲存系統的其他資源</block>
+  <block id="005d884ee35bad9a1f620da17f3dd01d" category="section-title">Novus 及相關資源</block>
+  <block id="504ab4dbe5e77c1f7c6c877d6215262e" category="inline-link">NetApp Novus</block>
+  <block id="e7bf046058094c6ea353835df32f9828" category="list-text"><block ref="e7bf046058094c6ea353835df32f9828" category="inline-link-rx"></block></block>
+  <block id="eb75aeb3b4b2b9734ba3e52f5483f0b2" category="section-title">ONTAP 文件</block>
+  <block id="b33eab3f59e19afa3da64a7838372c21" category="inline-link">統一 ONTAP</block>
+  <block id="8cba816055afe0aa04b7fa2e9b1ba364" category="list-text"><block ref="8cba816055afe0aa04b7fa2e9b1ba364" category="inline-link-rx"></block></block>
+  <block id="3a77755c4eaf7897cda1f7db8e722428" category="inline-link">ONTAP 自動化</block>
+  <block id="486f6a4f906831713aed8c2567b3d906" category="list-text"><block ref="486f6a4f906831713aed8c2567b3d906" category="inline-link-rx"></block></block>
+  <block id="0659d428df833a806e29e65e632d380a" category="section-title">NetApp 支援</block>
+  <block id="9d2169c1c2855b78a7aeaa4f42d27dc7" category="inline-link">NetApp 支援網站</block>
+  <block id="df9f9e9d2170bb250eb3337384525b86" category="list-text"><block ref="df9f9e9d2170bb250eb3337384525b86" category="inline-link-rx"></block></block>
+  <block id="9ed4a475dd3705157a9fed8811f63ce2" category="inline-link">NetApp 互通性矩陣工具</block>
+  <block id="f6735f5b05187d612456240f1b4e15a9" category="list-text"><block ref="f6735f5b05187d612456240f1b4e15a9" category="inline-link-rx"></block></block>
+  <block id="668e2078ef1b1722c77cdb5c523a4463" category="inline-link">NetApp 知識庫</block>
+  <block id="0a33bb860367c3285ff09c33b79eef88" category="list-text"><block ref="0a33bb860367c3285ff09c33b79eef88" category="inline-link-rx"></block></block>
+  <block id="d41d8cd98f00b204e9800998ecf8427e" category="summary"></block>
+  <block id="d6e3d74dae457438c77a9af9b45ebdb5" category="doc">Novus 儲存系統的法律聲明</block>
+  <block id="e9c44bbfd795a5d63d74c6a77afee70d" category="paragraph">法律聲明提供版權聲明、商標、專利等資訊的存取權限。</block>
+  <block id="6016a2b341113bf496b719905398ecd2" category="section-title">版權</block>
+  <block id="52009bb7ee17227f566cd26a02caee56" category="inline-link-macro"><block ref="52009bb7ee17227f566cd26a02caee56" category="inline-link-rx"></block></block>
+  <block id="a1a9afcf552a769c282769271829889a" category="paragraph"><block ref="a1a9afcf552a769c282769271829889a" category="inline-link-macro-rx"></block></block>
+  <block id="126a02652da6de02962cf1b654fd6376" category="section-title">商標</block>
+  <block id="c4ce4761e466527d26b3e3d5ed1006fd" category="paragraph">NETAPP、NETAPP 標誌以及 NetApp 商標頁面上所列的標記均為 NetApp, Inc. 的商標。其他公司和產品名稱可能是其各自所有者的商標。</block>
+  <block id="f99aa604031e5049799e73b5c3748a98" category="inline-link-macro"><block ref="f99aa604031e5049799e73b5c3748a98" category="inline-link-rx"></block></block>
+  <block id="5d545fe5152641e2ebe654e336e520e5" category="paragraph"><block ref="5d545fe5152641e2ebe654e336e520e5" category="inline-link-macro-rx"></block></block>
+  <block id="be89498d2f8a22ce47c02ba9795fe2af" category="section-title">專利</block>
+  <block id="d0b19d36be2c5f16e9aef46c8a452d3d" category="paragraph">目前 NetApp 擁有的專利清單可在以下網址找到：</block>
+  <block id="88e5eabd3917048b6927c42496b98f86" category="inline-link-macro"><block ref="88e5eabd3917048b6927c42496b98f86" category="inline-link-rx"></block></block>
+  <block id="dd38f906b37d412de7d1c1dcf4cbf31c" category="paragraph"><block ref="dd38f906b37d412de7d1c1dcf4cbf31c" category="inline-link-macro-rx"></block></block>
+  <block id="56c34c6410dd45c5cec44149ad0ce037" category="section-title">隱私權政策</block>
+  <block id="8acb58cbd50ef1b468a020ee0bd351d3" category="inline-link-macro"><block ref="8acb58cbd50ef1b468a020ee0bd351d3" category="inline-link-rx"></block></block>
+  <block id="2352c4e1f4d0024ade0869e00e6243f4" category="paragraph"><block ref="2352c4e1f4d0024ade0869e00e6243f4" category="inline-link-macro-rx"></block></block>
+  <block id="c0227cef6f07a8cd2ac72f2945b031aa" category="section-title">開放原始碼</block>
+  <block id="9b73989307c1975dfa4d5e1581e4afe8" category="paragraph">通知文件提供有關 NetApp 軟體中使用的第三方版權和授權的資訊。</block>
+  <block id="85de280c3a5f2d52ffa67a8440061501" category="summary">了解 NetApp Novus 的新功能。</block>
+  <block id="30b88d110cd8ae8729a94c48d6f97c3a" category="doc">Novus 儲存系統初始版本的新增功能</block>
+  <block id="787ce35d599e16c9d9a27419a2dcb3a1" category="section-title">Novus 初始版本</block>
+  <block id="23334411d61d606c0a9541d73b783565" category="paragraph">NetApp Novus 結合了平行 NFS （pNFS） 的擴充性與 ONTAP 獲證實的資料管理員能力，為 AI 和其他資料密集型工作負載提供高效能儲存解決方案。它專為領先的處理量和低延遲而設計，以滿足擁有百億億次級運算和千兆瓦級 AI 工廠的客戶需求。審查以下頁面，以了解更多關於其架構和部署要求的資訊。</block>
+  <block id="83471ca34a8dcef4f963ba05672dd66c" category="inline-link-macro">了解 Novus</block>
+  <block id="cb9f8001fc9fd393f841a963e817f9eb" category="list-text"><block ref="cb9f8001fc9fd393f841a963e817f9eb" category="inline-link-macro-rx"></block></block>
+  <block id="8df21f7a5e6b140aa5885d0ec4270c76" category="list-text"><block ref="8df21f7a5e6b140aa5885d0ec4270c76" category="inline-link-macro-rx"></block></block>
+  <block id="f1a74f72dd4d807ff3fdd42ba3446293" category="summary">Novus Data Directors （NDD） 是 Novus 中繼資料階層的核心，負責管理跨 MDS 節點的中繼資料經銷和所有權。您可以使用 NDD 命令列介面執行管理工作。在將 NetApp Novus 部署到正式作業環境之前，請務必了解其管理結構和組態選項。</block>
+  <block id="09d685f2d4553e48231d2f3f730da040" category="doc">了解如何使用 Novus Data Director</block>
+  <block id="4032b78e2449831b67fae92e48fda6ab" category="section-title">Novus 命令列介面</block>
+  <block id="cda2b41ffced1ff139ce493eceb392b8" category="paragraph">您可以透過其中一台作用中的 MDS 主機的 Linux 命令列介面來管理 Novus Data Director。您可以本機連線到 MDS 主機，也可以透過 SSH 連線。NDD 命令列介面提供兩個主要工具。</block>
+  <block id="3403879e8d31cb61a2232bf4a2153933" category="list-text">mds-admin</block>
+  <block id="df761b95de637b0e220003200a747113" category="list-text">在以下描述的幾個不同區域中對單一節點執行個體（一個命名空間）進行操作。該命令連接至 pnfs-mds 管理端點（預設連接埠為 50051）。</block>
+  <block id="7499ac7c7ba65a0b9b16206c241a5687" category="list-text">ndd-admin</block>
+  <block id="93e607c902f5aaf4fa7cc4de180b5521" category="list-text">可對整個 NDD 部署（所有主機和命名空間）進行操作。您可以準備主機、資源配置命名空間，並處理管理和維護工作，例如備份與恢復、金鑰輪替和升級。它會視需要代表您執行<block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block>命令。</block>
+  <block id="574fde817c98b1c22ac89406bf211a81" category="section-title">使用<block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block>來執行 Novus 管理</block>
+  <block id="d8e633f94a2590b318b82d362f76462d" category="paragraph">您可以使用 NDD CLI 對 Novus Data Director 執行各種管理工作。這些工作分為幾個類別。</block>
+  <block id="83a63b05ffa2a1626642daa7270bf40b" category="admonition">在 NDD 上執行命令時務必注意。某些命令可能會改變系統狀態或帶來較高的風險。其他命令，例如節點命令 <block ref="2704ddced71e877905600819eb5a63b1" prefix="(" category="inline-code"></block>、<block ref="c996dfdd58f536b0fc9db6851c348341" prefix=" " category="inline-code"></block>、<block ref="fb433a9b7897073e3d41673a4e2e35a5" prefix=" " category="inline-code"></block>），可能會造成損害。</block>
+  <block id="3e78d50cabed40bc7a0968312d0543a2" category="list-text">健全狀況、診斷與支援</block>
+  <block id="63d96388c81952d00cb40d54dd5ecf51" category="list-text">判斷 NDD 叢集狀態</block>
+  <block id="d475d3e4dc80b85f13a8b28e1542a673" category="list-text">收集支援套裝組合並列印傳輸協定版本</block>
+  <block id="b1e6958c58748f78509de51a7028db44" category="list-text">清理任何當機遺留的檔案與記錄</block>
+  <block id="03b7d2cac82069733f7271ddab041179" category="list-text">檢查或修理<block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block>操作日誌</block>
+  <block id="ee7291736391083973dd9e9e53617bd7" category="list-text">MDS 叢集成員資格與升級</block>
+  <block id="8213de57a2486b071781197d5d71b1aa" category="list-text">新增、排空、分離或移除 MDS 節點，並附加備用副本</block>
+  <block id="bf17eeedc03237b5d8b483daf13455d2" category="list-text">逐個節點執行滾動升級並推送組態變更</block>
+  <block id="905699f6d4dca322036625d48020394e" category="list-text">中繼資料所有權：命名空間如何在 MDS 節點間分割</block>
+  <block id="2532e7287b08b2e12940681b51836e7e" category="list-text">列出、移動、分割和重新分配 MDS 節點之間的子樹，並批准自動分割提議</block>
+  <block id="2d440028e85f3ccd4d99b66b884a7106" category="list-text">重新平衡分片並解釋路徑放置的位置</block>
+  <block id="c4d27c8eaff6edb9aac1ac66fd878ba0" category="list-text">資料伺服器（ONTAP 後端）管理</block>
+  <block id="f81448f97a4cde1c65e3849f5c219a24" category="list-text">註冊、移除、驗證和清空資料伺服器，並設定其狀態</block>
+  <block id="dd0669ff0431050853d5c9081e33a0cf" category="list-text">檢查容量、設定放置權重、設定多重路徑位址和 NFS 版本，並管理 MDS 主機上的資料伺服器掛載</block>
+  <block id="ef8f90aa3c280ed241a1a9d0b4b078bf" category="list-text">在匯出上宣告所有權標記，並維護資料伺服器主機清單</block>
+  <block id="5b69d3ac793d2b847438082f30333a1c" category="list-text">資料放置與保護</block>
+  <block id="93ac3b6a1fb9dcf232f0e92142cf9b74" category="list-text">找出哪個資料伺服器存放檔案，然後將其移動、重新對應或新增鏡射</block>
+  <block id="8f3fae040b4d7742eaf4e4e4b4d6bdfd" category="list-text">將鏡射修理至資料伺服器，在資料伺服器之間移動鏡射，並將檔案回填至目標鏡射數量</block>
+  <block id="601f040c6814a131e334030e3a687619" category="list-text">管理預先建立的檔案資源池</block>
+  <block id="b46b03dabe5a5adbbf02516e2bdaca9b" category="list-text">開啟或關閉分層</block>
+  <block id="92faca2d299295d8ffbe4ea7971e9487" category="list-text">為 HPC 路徑啟用或停用寬等量配置</block>
+  <block id="5ff44419f5b72cb9f4bd333c31e558ad" category="list-text">命名空間原則與資料管理員</block>
+  <block id="4fc493bff337414191d916435a53e931" category="list-text">設定配額</block>
+  <block id="d32f1d932550ec875807fe3e2ded9eef" category="list-text">為路徑新增中繼資料標籤並按標籤搜尋</block>
+  <block id="3fdf672c81679c560631b8eddddac6be" category="list-text">備份、驗證與還原中繼資料目錄</block>
+  <block id="9564937f289b018bc04bcf16bdb5107c" category="list-text">用戶端、租戶和附加流程</block>
+  <block id="7aed893bb6a8be1e92fb82ad13bada1d" category="list-text">強制用戶端工作階段過期、清理用戶端恢復記錄，以及管理用戶端身分記錄</block>
+  <block id="2f76715ed99c0063b33e69d910d36ebb" category="list-text">恢復後處理 VIP 路由</block>
+  <block id="e436a692adbc2c7a4f790b07d7da71a7" category="list-text">建立、暫停、恢復、快照、還原、移轉和限制租戶</block>
+  <block id="63998ce1e9dee19fef29de6d661ec2c5" category="list-text">註冊並限制輔助（「伴隨」）程序的資源</block>
+  <block id="2aae6ce14ff7e228947372877e77feb3" category="section-title">開始使用 NDD CLI</block>
+  <block id="81cd0a80e8eecd20cd90ce825e9f9322" category="paragraph">您可以發出一些基本命令來開始使用。</block>
+  <block id="bbe48fb854ea022537208eeeff822f91" category="paragraph-title">關於此任務</block>
+  <block id="7b4cb99d0cb59a61a003611166ebe795" category="paragraph">預設情況下，<block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block> 連接到本機主機（127.0.0.1，連接埠 50051）上的中繼資料伺服器。若要連線到其他 NDD 執行個體，請將選項 <block ref="b965328cc0f8996eac5666392711743e" prefix=" " category="inline-code"></block> 與 <block ref="a138fc24830c2f73c6a7e2695ea66928" prefix=" " category="inline-code"></block> 搭配使用。請務必使用主機的 MDS 位址，而不是其管理位址。</block>
+  <block id="135b308ed83c53f1516b7c754566d1c4" category="paragraph-title">開始之前</block>
+  <block id="fe2e942f98e8cef0a2041536c4f90706" category="paragraph">您需要 MDS 主機的 IP 位址或主機名稱，以及對該主機的 SSH 存取。您也需要適當的憑證以 root 使用者登入。</block>
+  <block id="f3a29486bed19a90f2da6d007818b427" category="list-title">步驟</block>
+  <block id="256d8fcec5220be42ad87b8faac6ee1a" category="list-text">使用 SSH 連線到 MDS 主機。</block>
+  <block id="0aae14b1fbdfb0baf08b5a1383f534e9" category="paragraph"><block ref="a902b4c94151da1958ffc552d917b245" prefix="" category="inline-code"></block></block>
+  <block id="71b270117f3ec85dabb18d3aaaffcb56" category="list-text">顯示版本和傳輸協定版本。</block>
+  <block id="1a680e0bbd75e0393d991775f97ad0ff" category="paragraph"><block ref="52d4ac63ea797c5a014459ed5b628890" prefix="" category="inline-code"></block></block>
+  <block id="9fd237c0b92d4d4b290417e883e18299" category="list-text">取得命令協助</block>
+  <block id="894ddbbdc2dfaf1d53a6493bc878eb2c" category="paragraph">請注意，<block ref="0c113ca6d57519b559ba5a426be3c6b6" prefix=" " category="inline-code"></block> 會列出所有可用命令，而 <block ref="10be18b2b9f264be48f74545ea99049d" prefix=" " category="inline-code"></block> 會顯示特定命令的選項。請將完整的多字命令放在雙引號內。您也可以使用 <block ref="d2e408413c29fe2e6a4cad7695a52974" prefix=" " category="inline-code"></block> 依關鍵字進行搜尋。</block>
+  <block id="7b880dfb6ca2e23b8af6f0ff06298ae6" category="summary">您可以先執行 NDD 資訊健檢，以確保您的部署正常運作，從而開始使用 Novus。</block>
+  <block id="ed5006092a1a04773e8a4eef3f0c5712" category="doc">檢查 Novus Data Director 的健全狀況</block>
+  <block id="a66b22ed3003e685956811fa72be2593" category="paragraph">此工作將引導您檢查 Novus Data Director（NDD）部署的健全狀況，以確保所有元件都能正常運作。</block>
+  <block id="e9c302a9f2a6e13f4242407bae30f46e" category="inline-link-macro">學習如何使用 NDD</block>
+  <block id="44ab904bdafc3ed1c3125ec5423aac41" category="paragraph">您應該擁有 NDD 命令列介面的存取權，包括執行 <block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block> 命令所需的權限。另請審查 <block ref="6edee4663b1caa6090e0adb722cf4375" category="inline-link-macro-rx"></block>。</block>
+  <block id="b1034f759a0b4e42296fed4cdbdf8f48" category="list-text">檢查整體健全狀況：</block>
+  <block id="5f950ecd91dd844e25a7bc2d84f1a156" category="paragraph"><block ref="d5cfcef631ed8f8651878310bfc6a028" prefix="" category="inline-code"></block></block>
+  <block id="576b9969a05c281adf74bbf994e41b25" category="list-text">確認所有 MDS 節點均可存取：</block>
+  <block id="b50358eef78a650bac67a20e2e13ae45" category="paragraph"><block ref="a7b60b96946e34a9544f8cd07856c871" prefix="" category="inline-code"></block></block>
+  <block id="40202461fc4b6f5fbd40e5e285d39c9c" category="list-text">列出 ONTAP 資料伺服器：</block>
+  <block id="ff2abb446689abe2781d8cec657d5080" category="paragraph"><block ref="917352997c9ef2e9b56ca4a4c27fe5e9" prefix="" category="inline-code"></block></block>
+  <block id="2770557a92fa714c464ef32564697b33" category="list-text">顯示資料伺服器的容量：</block>
+  <block id="4dbbca50fcfdc748a9cefb42e8384fbe" category="paragraph"><block ref="f1f21ebf27841ad2bda7e171e9c5b456" prefix="" category="inline-code"></block></block>
+  <block id="eba179d8c9d70111a534444bc6305d89" category="list-text">執行資訊健檢：</block>
+  <block id="b0d1eadaab14e5dd108bfd23ee02b0cd" category="paragraph"><block ref="8b680e0cb58afb95088dc7ba85c585f9" prefix="" category="inline-code"></block></block>
+  <block id="2aadd7d69c3f057723c064a12d99ad2b" category="list-text">尋找檔案資料的儲存位置：</block>
+  <block id="1c5da3c5ba881bc02496773f41ca78ad" category="paragraph"><block ref="078310a2e06fe5cd7d97db260f39722e" prefix="" category="inline-code"></block></block>
+  <block id="d671b37f3f24706b018b677923a9617e" category="sidebar">NetApp Novus 是一款軟體定義儲存解決方案，旨在滿足擁有百億億次級運算和千兆瓦級 AI 工廠的客戶的獨特需求。它建構於基於平行 NFS（pNFS）的架構，並採用 ONTAP 資料伺服器。Novus 主要是為雲端和大型公有雲環境而設計；它能減少延遲和瓶頸，讓 GPU 保持忙碌，進而大幅提升效能和擴充性。</block>
+  <block id="121c0bcd0c9cb081cadfce0dcade3cea" category="sidebar">Novus 文件</block>
+  <block id="be11c74c1dd7f307bb80183a90dc2067" category="sidebar">開始使用</block>
+  <block id="ac413fa72b104c81e2ef5994db66f39e" category="sidebar">Novus 架構</block>
+  <block id="5a2ebfb8baa378cfcfcba58bbb1380c2" category="sidebar">需求</block>
+  <block id="541480548707d582fc387aee6e67c721" category="sidebar">使用 Novus Data Director</block>
+  <block id="54b00db9f018bf879ea1f47d640bf1ed" category="sidebar">了解如何使用 NDD</block>
+  <block id="160a05dc04d5823e22988187806fd40e" category="sidebar">評估 NDD 健全狀況</block>
+  <block id="bf07f432276ee2fe7e55f9ea12c2ba5a" category="sidebar">取得更多資訊</block>
+  <block id="8fe415966f0c83729ab7f240919afd11" category="sidebar">Novus 系統常見問題解答</block>
+  <block id="8cd58c89ff3d51a256ecfe3fe8bab20f" category="sidebar">其他資源</block>
+  <block id="8da5571296afef0e15e9cceae16a7192" category="sidebar">Novus 文件</block>
+  <block id="1fe917b01f9a3f87fa2d7d3b7643fac1" category="sidebar">常見問題</block>
+  <block id="30d965eef5ba25c6b9998ae38270b43e" category="sidebar">法律聲明</block>
+  <block id="88b058d839a498eaab9546ac2e4f7203" category="sidebar">了解您的 Novus 系統</block>
+  <block id="2d242bb36ec91b32005f9296ff03a912" category="sidebar">架構</block>
+  <block id="90ea373e838ebbb127893f752d3bdee5" category="sidebar">環境與處理</block>
+  <block id="39663a86a61657cd622de3e1c05707ec" category="sidebar">Novus 部署範例</block>
+  <block id="d59048f21fd887ad520398ce677be586" category="sidebar">深入瞭解</block>
+  <block id="7d0ee6fed10d3d4e5c9ee496729ab519" category="sidebar">版本資訊</block>
+  <block id="98ad55a24bfe8ea96b89a3f91b5a9b91" category="sidebar">初始版本有哪些新內容</block>
+  <block id="00a527d997db989d93bacb8dc93db32f" category="sidebar">了解 Novus Data Director</block>
+  <block id="92675806a6b015bb6d65be3565b9618a" category="sidebar">檢查 NDD 執行個體的健全狀況</block>
+</blocks>

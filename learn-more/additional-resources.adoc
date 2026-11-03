@@ -1,0 +1,42 @@
+---
+sidebar: sidebar 
+permalink: learn-more/additional-resources.html 
+keywords: novus, learn more, additional resources 
+summary: 您也可以存取其他資源來幫助管理和支援 Novus，並了解更多關於 ONTAP 及相關 NetApp 產品和服務的資訊。 
+---
+= Novus 儲存系統的其他資源
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您也可以存取其他資源來幫助管理和支援 Novus，並了解更多關於 ONTAP 及相關 NetApp 產品和服務的資訊。
+
+
+
+[[novus-and-related-resources]]
+== Novus 及相關資源
+
+* https://www.netapp.com/novus/["NetApp Novus"^]
+
+
+
+
+[[ontap-documentation]]
+== ONTAP 文件
+
+* https://docs.netapp.com/us-en/ontap/["統一 ONTAP"^]
+* https://docs.netapp.com/us-en/ontap-automation/["ONTAP 自動化"^]
+
+
+
+
+[[netapp-support]]
+== NetApp 支援
+
+* https://mysupport.netapp.com/["NetApp 支援網站"^]
+* https://hwu.netapp.com/["NetApp Hardware Universe"^]
+* https://imt.netapp.com/["NetApp 互通性矩陣工具"^]
+* https://kb.netapp.com/["NetApp 知識庫"^]
+

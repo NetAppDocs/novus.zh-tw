@@ -1,0 +1,29 @@
+---
+indexpage:
+  title: Novus 文件
+  summary: NetApp Novus 是一款軟體定義儲存解決方案，旨在滿足擁有百億億次級運算和千兆瓦級 AI 工廠的客戶的獨特需求。它建構於基於平行 NFS（pNFS）的架構，並採用
+    ONTAP 資料伺服器。Novus 主要是為雲端和大型公有雲環境而設計；它能減少延遲和瓶頸，讓 GPU 保持忙碌，進而大幅提升效能和擴充性。
+  keywords: novus, netapp novus, ontap data server, nfs, parallel nfs, pnfs, mds
+  lead: NetApp Novus 是一款軟體定義儲存解決方案，旨在滿足擁有百億億次級運算和千兆瓦級 AI 工廠的客戶的獨特需求。它建構於基於平行 NFS（pNFS）的架構，並採用
+    ONTAP 資料伺服器。Novus 主要是為雲端和大型公有雲環境而設計；它能減少延遲和瓶頸，讓 GPU 保持忙碌，進而大幅提升效能和擴充性。
+  tiles:
+  - title: 開始使用
+    links:
+    - title: 了解 Novus
+      url: "/get-started/learn-novus.html"
+    - title: Novus 架構
+      url: "/get-started/novus-architecture.html"
+    - title: 需求
+      url: "/get-started/requirements.html"
+  - title: 使用 Novus Data Director
+    links:
+    - title: 了解如何使用 NDD
+      url: "/use-ndd/learn-use-ndd.html"
+    - title: 評估 NDD 健全狀況
+      url: "/use-ndd/task-check-health.html"
+  - title: 取得更多資訊
+    links:
+    - title: Novus 系統常見問題解答
+      url: "/faq-novus.html"
+    - title: 其他資源
+      url: "/learn-more/additional-resources.html"

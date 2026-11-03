@@ -1,0 +1,25 @@
+---
+sidebar: sidebar 
+permalink: release-notes/whats-new-current.html 
+keywords: 'novus release notes, novus what"s new' 
+summary: 了解 NetApp Novus 的新功能。 
+---
+= Novus 儲存系統初始版本的新增功能
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+了解 NetApp Novus 的新功能。
+
+
+
+[[novus-initial-release]]
+== Novus 初始版本
+
+NetApp Novus 結合了平行 NFS （pNFS） 的擴充性與 ONTAP 獲證實的資料管理員能力，為 AI 和其他資料密集型工作負載提供高效能儲存解決方案。它專為領先的處理量和低延遲而設計，以滿足擁有百億億次級運算和千兆瓦級 AI 工廠的客戶需求。審查以下頁面，以了解更多關於其架構和部署要求的資訊。
+
+* link:../get-started/learn-novus.html["了解 Novus"]
+* link:../get-started/requirements.html["Novus 的要求"]
+

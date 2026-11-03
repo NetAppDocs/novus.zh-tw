@@ -1,0 +1,32 @@
+---
+sidebar: sidebar 
+permalink: get-started/deployment-example.html 
+keywords: novus, novus deployment, deployment example 
+summary: Novus 儲存系統可以根據您的效能和容量需求，部署在多種不同的組態中。以下是一個簡單的部署範例。 
+---
+= Novus 儲存系統部署範例
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Novus 儲存系統可以根據您的效能和容量需求，部署成多種不同的組態。以下是一個使用兩張圖的簡單範例。
+
+
+
+[[storage-cluster-connectivity]]
+== 儲存叢集連線
+
+下圖展示了 Novus 部署所需的典型儲存系統網路連線。
+
+image:novus-deploy1.png["Novus 部署 1"]
+
+
+
+[[high-performance-storage-hps-network-architecture]]
+== 高效能儲存設備（HPS）網路架構
+
+部署 1024 個 GPU 需要總共三套適用於 NetApp Novus 儲存系統的 AFF A90 和三台 Novus Data Director （NDD） 伺服器，以滿足目前世代 GPU 的標準效能要求。下圖展示了此組態以及適用於此規模系統的相關 HPS 網路架構。
+
+image:novus-deploy2.png["Novus 部署 2"]

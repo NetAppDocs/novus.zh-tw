@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: get-started/requirements.html 
+keywords: novus requirements, novus hardware, novus software, novus data director, ontap data server, ndd 
+summary: 您應該感知 Novus 的要求，這些要求通常分為三類。 
+---
+= Novus 的要求
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您應該感知 Novus 的要求，這些要求通常分為三類。
+
+
+TIP: 此外，請審查 NetApp Hardware Universe 和互通性對照表工具中的產品要求和限制，以取得更多資訊。
+
+
+
+[[ontap-data-server]]
+== ONTAP 資料伺服器
+
+Novus 使用的 ONTAP 資料伺服器有一些要求和限制。在初始產品版本中，它是一個基於 ONTAP 的 AFF 平台，並針對 Novus 進行了硬體增強，同時軟體和組態也受到限制。在產品發表時，支援的設計方案有意進行了限制，並明確列出了主要要求和限制。
+
+適用於 NetApp Novus 的 AFF A90:: 這是一個專為 Novus 配置的 AFF A90 系統，用作 Novus 部署中的 _ONTAP 資料伺服器_。每個用於 NetApp Novus 的 AFF A90 都是一個雙節點、無交換器式 ONTAP HA 配對，具有雙 NVRAM 和 400GbE 主機連網。
+ONTAP 詳情:: Novus ONTAP 資料伺服器執行自訂的 ONTAP 9.19.1 版本。
+授權:: Novus 使用 ONTAP One。無需額外授權。
+NVRAM 與基礎硬體:: ONTAP 資料伺服器需要兩張 NVRAM 卡，而非標準的單卡組態。系統必須使用 Novus 硬體建構的 AFF，其中包括用於識別雙 NVRAM ONTAP 資料伺服器版本的出廠組態。
+網路硬體:: ONTAP 資料伺服器需要支援 400G 前端、400G HA 後端對後端和 100G 叢集後端對後端連線的 CX-7 網路卡。
+叢集大小和 HA:: 支援的 ONTAP 資料伺服器部署是單一 HA 配對，實作為雙節點無交換器式叢集。
+SVM 要求:: 每個叢集僅支援一個資料 SVM。
+傳輸協定:: ONTAP 資料路徑僅支援 NFSv3。在初始版本中，ONTAP 資料路徑不支援其他協定（NFSv4、SMB、S3、SAN 協定）。
+
+
+
+
+[[novus-data-director]]
+== Novus Data Director
+
+Novus Data Director (NDD) 是並行 NFS (pNFS) 架構中定義的中繼資料伺服器 (MDS) 實作。它是在正確設定的伺服器上執行的軟體定義套件。
+
+
+NOTE: 受支援的部署至少需要三個 Novus Data Directors。每個都必須位於分隔的故障網域中，以確保高可用度和容錯能力。請聯絡您的 NetApp 帳戶團隊，以確定適合您環境和工作負載的 Novus 系統專用 AFF A90 和 NDD 伺服器的正確數量。
+
+主機平台總結:: 客戶或合作夥伴提供的伺服器符合 NetApp Novus 硬體和韌體組態要求。主機需執行 RHEL 9，並配備採用 RAID1（2 個磁碟機）或 RAID10（4 至 12 個磁碟機）的 NVMe 磁碟機。
+Linux 和 NFS:: Red Hat Linux 9.8 搭配 NFSv4（v4.2）；必須啟用並正確設定 pNFS。
+最小叢集部署:: 三個 Novus Data Directors 位於三個分隔的故障網域中，至少支援一個 ONTAP HA 配對。每個租戶都有自己的資料庫叢集，其中包含三份資料副本（每台主機上一份）。
+網路:: 每個租戶在自己的 VLAN 和 VRF 中都是隔離的。
+
+
+
+
+[[novus-clients]]
+== Novus 用戶端
+
+使用 Ubuntu 24.04 及更新版本以及 Red Hat Linux 9.8 及更新版本隨附的標準 NFS 用戶端，可支援 NFS 靈活檔案佈局。對於採用等量磁碟區的靈活檔案佈局，僅支援 Ubuntu 26.04 上的 NFS 用戶端。
+
+
+
+[[related-information]]
+== 相關資訊
+
+* link:../faq-novus.html["Novus 儲存系統常見問題解答"]
+* https://hwu.netapp.com/["NetApp Hardware Universe"^]
+* https://imt.netapp.com/["互通性對照表工具"^]
+

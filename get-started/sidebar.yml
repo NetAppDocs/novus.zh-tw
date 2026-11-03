@@ -1,0 +1,16 @@
+---
+section: get-started
+title: 開始使用
+entries:
+- title: 了解您的 Novus 系統
+  entries:
+  - title: 了解 Novus
+    url: "/get-started/learn-novus.html"
+  - title: 架構
+    url: "/get-started/novus-architecture.html"
+  - title: 環境與處理
+    url: "/get-started/novus-environment-processing.html"
+- title: Novus 的要求
+  url: "/get-started/requirements.html"
+- title: Novus 部署範例
+  url: "/get-started/deployment-example.html"
