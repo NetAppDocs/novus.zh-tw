@@ -12,5 +12,7 @@ entries:
     url: "/get-started/novus-environment-processing.html"
 - title: Novus 的要求
   url: "/get-started/requirements.html"
+- title: Novus 多租戶
+  url: "/get-started/novus-multitenancy.html"
 - title: Novus 部署範例
   url: "/get-started/deployment-example.html"
