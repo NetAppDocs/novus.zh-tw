@@ -1,0 +1,143 @@
+---
+permalink: install-a90-novus/install-prepare.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, prepare installation 
+summary: 準備站台，打開並根據裝箱單核對箱子，然後為 NetApp Novus 儲存系統註冊您的 AFF A90，以存取支援權益。 
+---
+= 準備安裝適用於 NetApp Novus 儲存系統的 AFF A90
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+若要準備安裝您的 AFF A90 for NetApp Novus 儲存系統，請準備好站台，打開箱子並將箱子內容物與裝箱單進行比較，並註冊系統以存取支援權益。
+
+
+
+[[step-1-prepare-the-site]]
+== 步驟 1 ：準備站台
+
+若要安裝您的儲存系統，請確認站台和您計劃使用的機櫃或機架符合您的組態規格。
+
+.步驟
+. 使用 https://hwu.netapp.com["NetApp Hardware Universe"^]確認您的站台是否符合儲存系統的環境和電力需求。
+. 請確保您的儲存系統、任何儲存設備機櫃和前端交換器有足夠的機櫃或機架空間：
++
+** 4U 供儲存系統（一個 HA 配對）
+** 每個 NS224 儲存設備機櫃（一個或兩個機櫃）佔用 2U 空間
+** 兩個前端交換器的空間
+** 如果您透過儲存設備交換器連接儲存設備機櫃，則需要兩個儲存設備交換器的空間
++
+
+NOTE: 此儲存系統需要一個標準的 19 吋四柱機櫃或機架。
+
+
+
+. 在設備到貨之前，請規劃網路的纜線長度、管理存取，以及 IP 位址、VLAN 和路由。如需詳細資訊，請參閱 link:install-network-reqs.html["適用於 NetApp Novus 儲存系統的 AFF A90 網路需求"]。
+. 請確保有兩台相容且支援您儲存系統的 100G/400G 前端交換器可供安裝。
++
+此儲存系統支援任何相容的 100G/400G 前端交換器。請參閱 https://docs.netapp.com/us-en/ontap-systems-switches/index.html["交換器文件"^]和link:https://hwu.netapp.com["NetApp Hardware Universe"^]以取得相容性資訊。
+
+
+
+
+
+[[step-2-unpack-the-boxes]]
+== 步驟 2 ：拆箱
+
+確認站台和計劃用於儲存系統的機櫃或機架符合所需規格後，打開所有箱子，並將內容物與裝箱單上的物品進行比較。
+
+.步驟
+. 小心地打開所有箱子，並將裡面的物品有條不紊地擺放好。
+. 將您打開的內容與裝箱單上的清單進行核對。
++
+
+NOTE: 您可以透過掃描運輸紙箱側面的 QR 碼來取得裝箱單。
+
++
+以下項目是您可能會在盒子中看到的部分內容。
+
++
+[cols="12,9,4"]
+|===
+
+
+| *硬體* | *纜線* |  
+
+
+ a| 
+** 邊框
+** 線纜管理裝置
+** 儲存系統
+** NS224 儲存設備機櫃（可選）
+** 用於連接交換器之儲存設備機櫃的儲存設備交換器（選用）
+** 軌道套件及說明書（選用）
+
+ a| 
+** 管理乙太網路纜線（RJ-45 纜線）
+** 網路纜線
+** 用於儲存設備交換器連接的 100GbE 電纜（選購）
+** 電源線
+** USB-C 序列主控台纜線
+
+|  
+|===
+. 請確認箱內所有物品與裝箱單上的清單是否一致。如有任何不符之處，請將其附註下來以便採取後續行動。
+
+
+
+
+[[step-3-register-your-storage-system]]
+== 步驟 3：註冊您的儲存系統
+
+在您確認您的站台符合儲存系統的規格，並確認您擁有所有訂購的零件後，請註冊您的儲存系統。
+
+.步驟
+. 找到每個要安裝之控制器的系統序號（SSN）。
++
+您可以在以下位置找到序號：
+
++
+** 在裝箱單上
+** 在您的確認電子郵件中
+** 在每個控制器的系統管理模組上
++
+image::../media/drw_ssn_label.svg[系統序號範例，顯示該號碼的位置]
+
+
+
+. 前往 http://mysupport.netapp.com/["NetApp 支援網站"^]。
+. 確定是否需要註冊您的儲存系統：
++
+[cols="1a,2a"]
+|===
+| 如果您是… | 請依照以下步驟操作...... 
+
+
+ a| 
+現有 NetApp 客戶
+ a| 
+.. 使用使用者名稱和密碼登入。
+.. 選擇 *Systems* > *My Systems* 。
+.. 請確認新的序號已列出。
+.. 如果未列出，請按照新 NetApp 客戶的指示操作。
+
+
+
+
+ a| 
+新 NetApp 客戶
+ a| 
+.. 選擇 *Register Now*，建立帳戶。
+.. 選擇 *Systems* > *Register Systems* 。
+.. 請輸入儲存系統的序號和所需詳細資訊。
+
+
+註冊獲批後，您即可下載所需的軟體。審核過程可能需要長達 24 小時。
+
+|===
+
+
+.接下來呢？
+準備好安裝適用於 NetApp Novus 硬體的 AFF A90 後，您link:install-hardware.html["將前端交換器和適用於 NetApp Novus 硬體的 AFF A90 安裝在機櫃或機架中"]。

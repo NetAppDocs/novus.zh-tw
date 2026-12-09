@@ -1,0 +1,44 @@
+---
+sidebar: sidebar 
+permalink: use/create-tenant-global-namespace.html 
+keywords: global namespace, tenant, Novus Data Director, onboard tenant 
+summary: 在 Novus Data Director 中為新租戶建立全域命名空間，讓租戶擁有自己的守護程式、架構和 VIP，並準備好裝載。 
+---
+= 為 Novus 租戶建立全域命名空間
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+當您就職新租戶時，請建立全域命名空間，以便該租戶由其專屬的常駐程式、綱要和 VIP 提供服務，並準備好裝載，而不會影響其他租戶。
+
+.關於此任務
+每個租戶命名空間都與其他租戶的命名空間是隔離的。一個租戶有一個命名空間根目錄。您無法在已指派給其他租戶或部署的節點上建立全域命名空間。
+
+.開始之前
+* 您必須擁有已設定的 ONTAP 資料伺服器叢集，且其中的 NDD 主機可透過 SSH 存取。
+* 您必須有一個尚未被 Novus Data Director 部署使用的可用租戶。
+* 您必須擁有 NDD 主機的 SSH 使用者名稱和密碼。
+
+
+.步驟
+. 在 Deploy Manager 中開啟 Novus Data Director。
+. 選擇 *Provision Novus Data Director*。
+. 在 *設定* 頁面上，選擇一個可用的租戶，或選擇 *新增租戶* 來建立一個新的租戶。
++
+請提供租戶或命名空間 ID、處理量，以及 ONTAP 資料伺服器節點對應。租戶名稱在叢集中必須是唯一的。
+
+. 請輸入檔案數量。
+. 如果網路模式為 BGP，請輸入任播 VIP。如果網路模式為 VLAN，請輸入 NDD VLAN ID。
+. 開啟 *站台組態*，設定網路模式、節點群組及其 NDD 主機、儲存設備以及 SSH 使用者名稱和密碼。
+. 選擇 *繼續*。
++
+該頁面會在進入 *審查* 前驗證您的輸入內容。
+
+. 在 *審查* 頁面上，選擇 *配置 Novus Data Director*。
+
+
+.接下來
+向租戶提供裝載，並驗證用戶端裝載。

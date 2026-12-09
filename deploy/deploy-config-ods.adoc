@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-config-ods.html 
+keywords: novus, deploy manager, ontap data servers, deploy cluster, cluster configuration, aggregates, tenants, svm 
+summary: 您可以使用 Novus Deploy Manager 設定和部署 AFF A90 for Novus HA 配對，將其作為雙節點 ONTAP 叢集，包括彙總、網路和租戶儲存設備。在部署 Novus Data Director （NDD） 伺服器之前，您需要設定至少一個 ONTAP 叢集，因為您建立的磁碟區是 NDD 部署所必需的。 
+---
+= 為 Novus ONTAP 資料伺服器叢集設定 AFF A90
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您可以使用 Novus Deploy Manager 設定和部署 AFF A90 for Novus HA 配對，將其作為雙節點 ONTAP 叢集，包括彙總、網路和租戶儲存設備。在部署 Novus Data Director （NDD） 伺服器之前，您需要設定至少一個 ONTAP 叢集，因為您建立的磁碟區是 NDD 部署所必需的。
+
+.關於此任務
+您可以將一個 HA 配對設定為單一 ONTAP 叢集。若要設定多個叢集，請為每個 HA 配對完成對應步驟。Deploy Manager 會為每個 AFF A90 for Novus 叢集完成下列工作：
+
+* 將 HA 配對建立為雙節點叢集
+* 套用所需的開機參數
+* 建立資料彙總和 RAID 群組
+* 設定網路連接埠、VLAN、IPspace 和廣播網域
+* 為每個租戶建立一個儲存設備虛擬機器並設定 NFS 服務
+* 如果啟用加密，則會安裝憑證並為每個儲存設備 VM 啟用外部金鑰管理
+* 建立資料網路介面、匯出原則與靜態路由
+* 建立 FlexVol 磁碟區並將其設為線上
+
+
+Deploy Manager 會在進行任何系統變更之前驗證您的輸入。如果您在解決問題後停止並重新啟動部署，則已完成的步驟將顯示為完成。
+
+.開始之前
+請確保您已完成 xref:./learn-deploy.adoc[了解如何部署 Novus] 中有關 Novus 硬體、網路和站台資訊的 AFF A90 準備工作。此外，您還需要下列項目：
+
+* Deploy Manager 已安裝並正在執行。請參閱xref:./deploy-install.adoc[安裝並啟動 Novus Deploy Manager]。
+* Deploy Manager 位址和可以登入的使用者的憑證。
+* 尚未在 Deploy Manager 中使用的叢集名稱。複製的叢集名稱將被拒絕。
+* 叢集視窗各部分的詳細資訊：叢集詳細資料、節點詳細資料、憑證、彙總詳細資料、加密和租戶。
+* 如果您打算啟用加密，則需要 SVM 用戶端憑證、金鑰管理互通性協定（KMIP）伺服器 CA 憑證以及每個租戶的金鑰伺服器清單。
+
+
+.步驟
+. 在瀏覽器中，前往 Deploy Manager 並登入：
++
+`\https://<FQDN_OR_IPADDR>:5011`
+
+. 在左側導覽窗格中，選擇 *ONTAP 資料伺服器*。
+. 在頁面右側，選擇 *部署叢集*。
+. 設定要為您的環境設定的叢集數量。
++
+清單中出現新的叢集。
+
+. 在新叢集名稱旁邊，選擇 *新增詳細資料*。
++
+會開啟一個彈出視窗，其中包含數個下拉式組態區段。
+
+. 請用您已準備和收集的資訊完成每個部分：
++
+[cols="1,3"]
+|===
+| 章節 | 您提供的項目 
+
+
+| 叢集詳細資料 | 叢集名稱、叢集管理 IP 位址、子網路遮罩和閘道、DNS 網域和伺服器、NTP 伺服器、資料網路子網路遮罩和閘道，以及部署主機上 ONTAP 授權檔案的路徑。 
+
+
+| 節點詳細資料 | 每個節點的管理 IP 位址和硬體序號。Deploy Manager 使用序號來識別 HA 配對中的節點。 
+
+
+| 認證資料 | ONTAP 系統管理員帳戶（必須 `admin`用於新叢集）及其密碼。密碼長度至少為八個字元。 
+
+
+| Aggregate 詳細資料 | 每個節點上的資料 Aggregate 設定。 
+
+
+| 加密 | 是否啟用 Volume 加密。如果啟用，請提供憑證和金鑰伺服器。 
+
+
+| 租戶 | 對於每個租戶，包括租戶名稱、儲存設備 VM 名稱、讀取和寫入處理量、容量、資料連接埠和資料網路 IP 位址。 
+|===
++
+請等待每個位址檢查顯示綠色勾號後再繼續。綠色勾號確認該位址可用。
+
+. 如果您的組態需要，請選擇探索資料連接埠的選項，並審查 Deploy Manager 找到的連接埠。
+. 選用：選擇 *驗證網路* 以在部署新的 HA 配對之前檢查網路設定。
+. 選擇 *新增叢集*。
++
+此叢集已新增至清單中，其狀態顯示為已準備好進行審查。
+
+. 審查叢集詳細資料。
++
+若要變更值，請選取 *編輯詳細資料*。只有在部署尚未開始且未執行時，才能編輯詳細資料。
+
+. 您可以選擇 *試運行* 來驗證部署，而無需變更系統。
++
+在繼續操作之前，請先修正 Deploy Manager 報告的所有錯誤。
+
+. 選擇 *部署叢集*。
+. 在部署視窗中監控進度。
++
+視窗會列出執行時的每個步驟。Deploy Manager 首先驗證部署，然後建立叢集，設定開機參數，準備網路連接埠，建立管理介面和預設路由，設定 DNS 、 NTP 和授權，建立 Aggregate ，並為每個租戶配置資源。
+
++
+Deploy Manager 會逐一重新啟動每個節點以套用開機參數。這是預期行為，部署會自動繼續。
+
+. 部署完成後，驗證結果。
++
+部署成功後，部署視窗將自動關閉，叢集將出現在 *ONTAP 資料伺服器* 頁面的清單表中，狀態為 *就緒*。
+
++
+如果部署失敗，狀態將顯示為 *失敗*，進度視窗會顯示失敗的步驟。請修正原因，然後重新執行部署。已完成的步驟不會重複執行。
+
+
+
+.接下來
+當所有 ONTAP 叢集的狀態都顯示為 *Ready* 後，即可部署 NDD 伺服器。Deploy Manager 不會設定 AutoSupport 以進行每晚和每週傳輸至 NetApp。您應在部署完成後單獨設定 AutoSupport。

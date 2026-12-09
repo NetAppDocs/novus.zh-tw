@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: use/set-tenant-capacity.html 
+keywords: tenant capacity, namespace capacity, ODS tenant, Deploy Manager 
+summary: 在 Deploy Manager 中新增租戶時，設定租戶命名空間的容量，以便租戶具有已定義的儲存設備分配。 
+---
+= 設定 Novus 租戶命名空間的容量
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+設定租戶命名空間的容量，以控制租戶可以使用的儲存設備大小。
+
+.關於此任務
+一個租戶對應一個命名空間。您輸入的容量適用於該租戶的整個命名空間。
+
+.步驟
+. 開啟 Novus Deploy Manager。
+. 在「配置」頁面的「租戶」下，選擇「新增詳細資料」。
+. 在 *租戶詳細資料* 中，於 *命名空間* 下，選擇 *建立新的 ODS 租戶*。
+. 選擇 ONTAP 資料伺服器叢集和節點。
+. 請輸入租戶的*容量（TiB）*。
+

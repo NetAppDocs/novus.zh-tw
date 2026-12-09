@@ -1,0 +1,203 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-tenant-namespaces.html 
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete 
+summary: 使用 ndd-admin 暫停、繼續、備份和輪替 Novus 租戶命名空間的金鑰，並刪除租戶命名空間。 
+---
+= 管理 Novus 租戶命名空間
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+更新並移除 Novus 租戶命名空間，以維護命名空間並將租戶下線。
+
+.關於此任務
+一個租戶有一個全域命名空間，因此命名空間和租戶實例一一對應。
+
+.開始之前
+您必須能夠存取 Novus Data Director （NDD） 命令列介面。
+
+
+
+[[update-a-tenant-namespace]]
+== 更新租戶命名空間
+
+更新租戶命名空間以暫停或恢復它、備份其中繼資料儲存，或輪替儲存的 Volume 金鑰。使用這些更新可調整容量和效能、修理故障或調整 Novus 叢集的大小。其他租戶不受影響。
+
+在變更命名空間之前，請確認叢集健全狀況良好，然後建立恢復點。
+
+. 確認叢集運作狀況良好。
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+
+
+[[pause-and-resume-a-tenant-namespace]]
+=== 暫停和恢復租戶命名空間
+
+暫停租戶命名空間會停止該命名空間並保留其資料。若要恢復該命名空間，請重新套用其組態。
+
+.步驟
+. 暫停命名空間：
++
+[source, cli]
+----
+ndd-admin namespace offline --config site.py --namespace <namespace> --yes
+----
+. 準備恢復命名空間時，請套用其組態：
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --yes
+----
++
+命令執行完畢後，會顯示下列訊息，其中  `N` 是世代編號：
+
++
+[listing]
+----
+Applied namespace <namespace> (generation N)
+----
+. 檢查命名空間的狀態：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+
+
+
+
+[[back-up-the-metadata-store]]
+=== 備份中繼資料儲存
+
+備份中繼資料儲存可以保護使用該儲存的命名空間的中繼資料。
+
+.步驟
+. 備份中繼資料儲存區。
++
+[source, cli]
+----
+ndd-admin metadata-store backup --config site.py --metadata-store <metadata-store>
+----
+
+
+
+
+[[rotate-the-volume-keys-of-the-metadata-store]]
+=== 輪換中繼資料儲存的 Volume 金鑰
+
+輪換 Volume 金鑰會取代中繼資料儲存 Volume 的加密金鑰。
+
+.步驟
+. 輪替金鑰。
++
+[source, cli]
+----
+ndd-admin metadata-store rotate-key --config site.py --metadata-store <metadata-store> --yes
+----
+
+
+
+
+[[delete-a-tenant-namespace]]
+== 刪除租戶命名空間
+
+刪除命名空間會移除租戶執行個體，包括其常駐程式、結構描述和組態。其他租戶不受影響。刪除命名空間以註銷租戶、回收容量或從故障中恢復。刪除命名空間後，您可以選擇刪除租戶以移除中繼資料存放區。
+
+
+CAUTION: 刪除命名空間會造成破壞性後果。
+
+.開始之前
+如果您計畫刪除租戶，您應該具備以下條件：
+
+* 站台組態檔案和對 NDD 管理主機的根目錄 SSH 存取。
+* ONTAP 系統管理員對支援租戶的 ONTAP 資料伺服器的存取。
+
+
+.步驟
+. 確認叢集運作狀況良好。
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+. 列出命名空間使用的資料伺服器：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
++
+每個項目都是一個 ONTAP 資料伺服器，顯示為 LIF 和交會路徑。請記下資料伺服器和中繼資料儲存區，因為稍後會用到它們。請在毀損命名空間之前執行此命令，因為毀損後清單將無法使用。
+
+. 停止命名空間並保留其資料：
++
+[source, cli]
+----
+ndd-admin namespace offline --config site.py --namespace <namespace> --yes
+----
+. 毀損命名空間：
++
+[source, cli]
+----
+ndd-admin namespace destroy --config site.py --namespace <namespace> --yes
+----
++
+如果這是中繼資料儲存中的最後一個命名空間，請將  `--destroy-metadata-store` 選項新增至命令。
+
++
+命令執行完畢後，顯示以下訊息：
+
++
+[listing]
+----
+Destroyed namespace <namespace>
+----
+. 選擇性刪除租戶：
++
+.. 在第一步驟中記下的每個 ONTAP 資料伺服器上，刪除支援該租戶的 Volume：
++
+[source, cli]
+----
+volume offline -vserver <svm_name> -volume <volume_name>
+----
++
+[source, cli]
+----
+volume delete -vserver <svm_name> -volume <volume_name>
+----
+.. 刪除為租戶提供支援的儲存設備虛擬機器：
++
+[source, cli]
+----
+vserver delete -vserver <svm_name>
+----
+
+
+
+
+.接下來
+如果您使用了  `--destroy-metadata-store` 選項並且想要重複使用租戶名稱，請使用租戶服務來清除已刪除命名空間的中繼資料儲存 Volume，然後再建立與已刪除命名空間同名的命名空間。

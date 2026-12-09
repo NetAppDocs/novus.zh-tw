@@ -1,0 +1,98 @@
+---
+sidebar: sidebar 
+permalink: administer/monitor-tenant-namespaces.html 
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete 
+summary: 使用 ndd-admin 命令列出 Novus 租戶和命名空間，並監控租戶命名空間的使用、健全狀況和效能。 
+---
+= 監控 Novus 租戶命名空間
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+監控 Novus 租戶命名空間，以清點租戶、規劃容量並找出效能緩慢的原因。
+
+.關於此任務
+一個租戶只有一個全域命名空間，因此命名空間和租戶執行個體一一對應。
+
+.開始之前
+您必須能夠存取 Novus Data Director （NDD） 命令列介面。
+
+
+
+[[list-tenants-and-namespaces]]
+== 列出租戶和命名空間
+
+列出租戶和命名空間可以幫助您了解部署中的租戶及其每個命名空間的服務位置。您可以將其用於清點資源、進行根目錄原因分析和故障修復工作。
+
+.步驟
+. 列出租戶，包含其名稱、狀態和虛擬 IP 位址：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
++
+狀態為 `inactive`表示租戶的常駐程式未執行。
+
+. 列出資料伺服器：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
+
+
+
+
+[[monitor-tenant-namespace-usage-and-health]]
+== 監控租戶命名空間使用情況和健全狀況
+
+監控租戶的命名空間可以顯示 NDD 執行個體是否處於健全狀況，以及租戶使用了多少配額和容量。您可以將其用於日常監控、容量規劃和根目錄原因分析。
+
+.步驟
+. 檢查機頭與叢集的狀態：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+. 列出租戶狀態：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+. 顯示租戶詳細資料：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant show <tenant-name>
+----
+. 查看命名空間的即時計量：
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace>
+----
+
+
+
+
+[[monitor-tenant-namespace-performance]]
+== 監控租戶命名空間效能
+
+監控效能可以顯示租戶的中繼資料操作、佈局授權和資料伺服器健全狀況的運作情形。您可以利用它將緩慢的租戶或用戶端問題縮小到 NDD、資料伺服器或用戶端。
+
+.步驟
+. 查看命名空間的即時效能，並每兩秒重新整理一次：
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace> -- -w 2
+----
+. 查看輸出中的中繼資料操作、佈局授權和資料伺服器健全狀況。
+. 將結果與租戶的預期效能進行比較，以確定效能下降是在 NDD、資料伺服器還是用戶端。
+

@@ -1,0 +1,66 @@
+---
+sidebar: sidebar 
+permalink: install-a90-novus/install-requirements.html 
+keywords: aff a90 for netapp novus, novus, install, setup, cautions 
+summary: 審查安裝適用於 NetApp Novus 儲存系統的 AFF A90 所需的設備、工具和起重注意事項。 
+---
+= NetApp Novus 儲存系統 AFF A90 的安裝要求
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+在安裝適用於 NetApp Novus 儲存系統的 AFF A90 之前，審查您需要的設備以及安全抬起系統及其儲存設備機櫃的注意事項。
+
+
+
+[[equipment-needed-for-install]]
+== 安裝所需設備
+
+若要安裝您的儲存系統，您需要下列設備和工具。
+
+如需支援的硬體元件及所需的網路資訊，請參閱 link:a90-novus-cable-overview.html["適用於您 NetApp Novus 儲存系統的 AFF A90 支援組態"] 和 link:install-network-reqs.html["適用於 NetApp Novus 儲存系統的 AFF A90 網路需求"]。
+
+* 存取網頁瀏覽器以設定您的儲存系統
+* 靜電放電（ESD）腕帶
+* 手電筒
+* 附 USB/ 串列埠介面的筆記型電腦或遊戲機
+* Phillips #2 螺絲起子
+
+
+
+
+[[lifting-precautions]]
+== 起吊注意事項
+
+儲存系統很重。抬起和移動它們時請務必注意。
+
+
+
+[[storage-system-weight]]
+=== 儲存系統重量
+
+搬運或吊運儲存系統時，請採取必要的預防措施。
+
+根據安裝的磁碟機和 I/O 模組，儲存系統的重量最高可達 170.4 磅（77.3 公斤）。若要抬起儲存系統，請由四人搬運或使用液壓升降機。
+
+image::../media/drw_a70-90_weight_icon_ieops-1730.svg[AFF A90 適用於 NetApp Novus 重量注意圖示]
+
+
+
+[[storage-shelf-weight]]
+=== 儲存機櫃重量
+
+移動或抬起機櫃時，請採取必要的預防措施。
+
+NS224 機櫃的重量最高可達 66.78 磅（30.29 公斤）。若要抬起機櫃，請由兩人操作或使用液壓升降機。請將所有組件保留在機櫃中（包括正面和背面），以防止機櫃重量不平衡。
+
+image::../media/drw_ns224_lifting_weight_2_ieops-2960.svg[NS224 NSM100 起吊注意]
+
+.相關資訊
+* https://library.netapp.com/ecm/ecm_download_file/ECMP12475945["安全資訊和法規聲明"^]
+
+
+.接下來呢？
+在您查看完硬體需求後，您link:install-prepare.html["準備為 NetApp Novus 儲存系統安裝您的 AFF A90"]。

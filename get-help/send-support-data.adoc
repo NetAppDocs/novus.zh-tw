@@ -1,0 +1,107 @@
+---
+sidebar: sidebar 
+permalink: get-help/send-support-data.html 
+keywords: novus, support, autosupport, support bundle, ndd, case, netapp support 
+summary: 請將 AutoSupport 資料和 Novus Data Director 支援包傳送給 NetApp 支援部門，以便客戶支援部門可以為您的 Novus 系統開啟並處理案例。 
+---
+= 將 Novus 系統的支援資料傳送至 NetApp 支援部門
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+將 AutoSupport 資料和 Novus Data Director （NDD） 支援套件傳送給 NetApp 支援部門，以便客戶支援部門可以為您的 Novus 系統開啟和處理案例。
+
+.開始之前
+您已回報問題並要求客戶支援部門開啟案例。
+
+
+
+[[send-an-autosupport-message-from-an-aff-a90-for-netapp-novus-system]]
+== 從 AFF A90 傳送 AutoSupport 訊息以用於 NetApp Novus 系統
+
+一則 AutoSupport 訊息會將適用於 NetApp Novus 系統的 AFF A90 每個節點的日誌套件傳送至 NetApp 支援部門。
+
+.開始之前
+* AutoSupport 已啟用。預設情況下已啟用。
+* 叢集可以連線至 NetApp 支援。
+* 您可以從本機 NetApp Console 或從 ONTAP 命令列傳送訊息。如果您使用本機 NetApp Console，則應以叢集管理員身分登入適用於 NetApp Novus 系統的 AFF A90。
+
+
+[role="tabbed-block"]
+====
+.NetApp Console
+--
+使用本機 NetApp Console 傳送 AutoSupport 訊息。
+
+.步驟
+. 選擇 *叢集* > *設定*。
+. 在 *AutoSupport* 旁邊，選擇 *產生並傳送*。
+. 請輸入主旨。
+. 選取 * 傳送 *。
+. 確認 AutoSupport 歷史記錄顯示狀態 `sent-successful`。
+
+
+--
+.CLI
+--
+使用 ONTAP CLI 傳送 AutoSupport 訊息。
+
+.步驟
+. 發送訊息：
++
+[source, cli]
+----
+system node autosupport invoke -node * -type all -message "<message-subject>"
+----
+. 確認 AutoSupport 歷史記錄顯示狀態 `sent-successful`：
++
+[source, cli]
+----
+system node autosupport history show -node *
+----
+
+
+--
+====
+.結果
+AutoSupport 會從每個節點發送一則訊息，歷史記錄會顯示狀態 `sent-successful`。傳送失敗會顯示不同的狀態。測試訊息並非完整的日誌套件。
+
+
+
+[[collect-an-ndd-support-bundle]]
+== 收集 NDD 支援套裝組合
+
+NDD 支援套裝組合可為 NetApp 支援部門提供您 Novus Data Director 部署的診斷資料。請以案例編號標記該套裝組合，以便將其與您的案例建立關聯。
+
+.步驟
+. 請收集您案件所需的套裝組合：
++
+[source, cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <case-number>
+----
++
+此命令會寫入套裝組合，並標記案件編號。
+
+. （可選）透過在命令中新增 `--send`選項，將套裝組合上傳至 NetApp：
++
+[source, cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace> --asup --case-number <N> --send
+----
+. （選用）收集一個命名空間或所有命名空間的通用套裝組合：
++
+[source, cli]
+----
+ndd-admin namespace support-bundle --namespace <namespace>
+----
++
+若要收集所有命名空間的套裝組合，請使用  `--all` 選項，而不是  `--namespace` 選項。若要將套裝組合限制為單一主機，請新增  `--host <host-address>` 選項。
+
+
+
+.結果
+該命令會寫入套裝組合。如果您使用了  `--asup` 和  `--case-number` 選項，套裝組合會標記案例編號。如果您使用了  `--send` 選項，套裝組合會上傳至 NetApp。

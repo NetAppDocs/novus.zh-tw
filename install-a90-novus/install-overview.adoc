@@ -1,0 +1,37 @@
+---
+permalink: install-a90-novus/install-overview.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, install, setup, workflow, deployment, install, deploy, installing, deploying 
+summary: 準備您的站台，安裝前端交換器，安裝並為每個 HA 配對接線，開啟前端交換器和每個 HA 配對的電源，然後在您的 AFF A90 for NetApp Novus 系統上部署 NetApp Novus。 
+---
+= 適用於 NetApp Novus 儲存系統的 AFF A90 安裝與設定工作流程
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+若要安裝適用於 NetApp Novus 系統的 AFF A90，請先準備站台。然後安裝前端交換器，安裝 Novus 組態中的每個 HA 配對並連接纜線，開啟前端交換器電源，然後開啟每個 HA 配對的電源。所有 HA 配對電源都開啟後，部署 NetApp Novus。
+
+
+NOTE: AFF A90 儲存系統始終以兩個控制器組成的 HA 配對進行安裝。前端交換器只需安裝並開啟電源一次。在 Novus 組態中，對每個 HA 配對重複儲存系統的安裝、佈線和開啟電源工作。
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["一"]link:install-requirements.html["審查安裝要求"]
+[role="quick-margin-para"]
+審查安裝儲存系統所需的設備和工具，並審查起吊和安全注意事項。
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["二"]link:install-prepare.html["準備安裝適用於 NetApp Novus 儲存系統的 AFF A90"]
+[role="quick-margin-para"]
+為了準備安裝系統，您需要先準備好站台，檢查環境和電力需求，並確認有足夠的機架空間來放置儲存系統、任何儲存設備機櫃和前端交換器。然後，打開設備，核對內部物品與裝箱單是否一致，並註冊硬體以存取支援權益。
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["三"]link:install-hardware.html["安裝 NetApp Novus 儲存系統的 AFF A90 前端交換器和硬體"]
+[role="quick-margin-para"]
+安裝兩台前端交換器一次。交換器必須是相容的 100G/400G 前端交換器，並支援 RoCEv2。然後，針對每個 HA 配對，安裝兩個控制器和任何儲存設備機櫃的滑軌套件，並將您的儲存系統和機櫃安裝並安全的固定在機櫃或機架中。如果您使用儲存設備交換器進行機櫃連線，也請安裝它們。最後，將纜線管理裝置連接到儲存系統的背面，以便有條理地佈置纜線。
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四"]link:install-cable.html["為每個 HA 配對的 NetApp Novus 儲存系統連接 AFF A90 控制器纜線"]
+[role="quick-margin-para"]
+審查 link:a90-novus-cable-overview.html["支援的組態"] 和 link:install-network-reqs.html["網路需求"]。然後，對於每個 HA 配對，將兩個控制器直接互相連接以處理 HA 和叢集流量，並將控制器連接至兩個前端交換器、管理網路，以及任何 NS224 儲存設備機櫃。您可以將機櫃直接連接至控制器，或透過兩個儲存設備交換器連接。
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"]link:install-power-hardware.html["開啟前端交換器與適用於 NetApp Novus 儲存系統的 AFF A90 電源"]
+[role="quick-margin-para"]
+開啟兩台前端交換器的電源一次。您的網路管理員會完成交換器組態。然後，針對每個 HA 配對，開啟所有儲存設備機櫃的電源並指派其機櫃 ID。接著，將筆記型電腦或主控台連接至控制器，並將兩個控制器連接至電源。開啟最後一個 HA 配對的電源後，部署 NetApp Novus。

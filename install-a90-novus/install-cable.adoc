@@ -1,0 +1,362 @@
+---
+permalink: install-a90-novus/install-cable.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, prepare installation, cable the hardware, switchless, hps network, front-end switches 
+summary: 將適用於 NetApp Novus 儲存系統的 AFF A90 硬體安裝到機架後，請將控制器彼此連接，並連接至前端交換器、管理網路和儲存機櫃。 
+---
+= 為 NetApp Novus 硬體的 AFF A90 連接纜線以進行網路連線
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+將 AFF A90 for NetApp Novus 儲存系統的硬體安裝到機架後，請為控制器安裝 HA、叢集、前端、管理網路和儲存設備機櫃纜線。注意：AFF A90 for NetApp Novus 儲存系統僅支援無交換器式 HA 和叢集連線。您需要將兩個控制器之間的 HA 和叢集連接埠直接連接，而無需使用叢集或 HA 交換器。高效能儲存設備（HPS）網路上的資料連線採用交換器連線。您必須將每個控制器連接到兩個前端交換器。
+
+.關於此任務
+* 這些程序顯示適用於 NetApp Novus 儲存系統的 AFF A90 所需的連線。請勿使用標準 AFF A90 系統的後方連接埠配置或佈線。適用於 NetApp Novus 系統的 AFF A90 插槽功能有所不同。如需完整的組態與插槽優先順序詳細資料，請參閱 link:https://hwu.netapp.com["NetApp Hardware Universe"^]。
+* AFF A90 上 NetApp Novus 控制器的 I/O 插槽編號為 1 至 11。每個控制器的插槽功能都相同。
++
+image::../media/drw_novus_a90_restricted_rear_slots_numbered_ieops-3146.svg[AFF A90 上 NetApp Novus 控制器的插槽編號]
+
++
+[cols="10%,23%,10%,24%,10%,23%"]
+|===
+| 插槽號 | I/O插槽 | 插槽號 | I/O插槽 | 插槽號 | I/O插槽 
+
+
+ a| 
+image::../media/icon_round_1.svg[圖說編號 1]
+| HA（400GbE 雙埠）  a| 
+image::../media/icon_round_4.svg[圖說編號 4]
+
+image::../media/icon_round_5.svg[圖說編號 5]
+| NVRAM12  a| 
+image::../media/icon_round_9.svg[圖說編號 9]
+| 機櫃儲存設備（可選） 
+
+
+ a| 
+image::../media/icon_round_2.svg[圖說編號 2]
+| 叢集（100GbE 雙埠）  a| 
+image::../media/icon_round_6.svg[圖說編號 6]
+
+image::../media/icon_round_7.svg[圖說編號 7]
+| NVRAM12-EX  a| 
+image::../media/icon_round_10.svg[圖說編號 10]
+| 機櫃儲存設備（可選） 
+
+
+ a| 
+image::../media/icon_round_3.svg[圖說編號 3]
+| 不適用於 Novus AFF A90  a| 
+image::../media/icon_round_8.svg[圖說編號 8]
+| 前端交換器儲存設備  a| 
+image::../media/icon_round_11.svg[圖說編號 11]
+| 前端交換器儲存設備 
+|===
+* 線纜圖示中帶有箭頭圖標，指示將連接器插入連接埠時線纜連接器拉片的正確方向（向上或向下）。
++
+插入連接器時，您應該感覺到它卡入到位。如果沒有感覺到卡扣，請將其拔出，翻轉後再試一次。
+
++
+image::../media/drw_cable_pull_tab_direction_ieops-1699.svg[電纜拉片方向範例]
+
+* 在接線至交換器連接埠或合作夥伴控制器之前，請先將光學收發器插入控制器連接埠。
+
+
+.開始之前
+* 請聯絡您的網路管理員，以了解有關將儲存系統連接到前端交換器的資訊。
+* 請確保 Novus Data Director（NDD）伺服器依照您已核准的站台佈線計畫，以纜線連接到 HPS 網路上的兩個不同葉交換器。NDD 伺服器與控制器的佈線是分開的，本主題中的程序僅涵蓋控制器連線。
+* 審查 link:a90-novus-cable-overview.html["支援的組態"] 和 link:install-network-reqs.html["網路需求"]。
+* 取得適合您組態的纜線。請參閱 link:https://hwu.netapp.com["NetApp Hardware Universe"^] 以取得核准的零件編號。
+
+
+
+
+[[step-1-connect-the-controllers-to-the-management-network]]
+== 步驟 1：將控制器連接至管理網路
+
+將每個控制器上的管理（扳手）連接埠連接到任一管理交換器，或直接連接到您的管理網路。
+
+使用 1000BASE-T RJ-45 電纜將每個控制器上的管理（扳手）連接埠連接到管理網路交換器。
+
+image::../media/oie_cable_rj45.png[RJ-45 電纜]
+
+*1000BASE-T RJ-45 纜線*
+
+image::../media/drw_novus_a90_restricted_mgmt_ieops-3153.svg[連接到您的管理網路]
+
+
+NOTE: 暫時不要插入電源線。
+
+.步驟
+. 連接到管理網路。
+
+
+
+
+[[step-2-cable-the-ha-connections]]
+== 步驟 2：為 HA 連線佈線
+
+將控制器直接以纜線互相連接，以傳輸 HA 流量。
+
+.步驟
+. 將控制器 A 上的連接埠 e1a 連接到控制器 B 上的連接埠 e1a。
++
+*400GbE 纜線*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[400GbE 光纜]
+
++
+image::../media/drw_novus_a90_restricted_ha_port_a_ieops-3147.svg[雙節點無交換器 HA 佈線圖]
+
+. 將控制器 A 上的連接埠 e1b 連接到控制器 B 上的連接埠 e1b。
++
+*400GbE 纜線*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[400GbE 光纜]
+
++
+image::../media/drw_novus_a90_restricted_ha_port_b_ieops-3148.svg[雙節點無交換器 HA 佈線圖]
+
+
+
+
+
+[[step-3-cable-the-cluster-connections]]
+== 步驟 3：連接叢集連線
+
+將控制器直接以纜線互相連接，以進行叢集流量傳輸。
+
+.步驟
+. 將控制器 A 上的連接埠 e2a 連接到控制器 B 上的連接埠 e2a。
++
+*100GbE 直連電纜*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE 銅直連電纜]
+
++
+image::../media/drw_novus_a90_restricted_cluster_port_a_ieops-3149.svg[雙節點無交換器式叢集佈線圖]
+
+. 將控制器 A 上的連接埠 e2b 連接到控制器 B 上的連接埠 e2b。
++
+*100GbE 直連電纜*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE 銅直連電纜]
+
++
+image::../media/drw_novus_a90_restricted_cluster_port_b_ieops-3150.svg[雙節點無交換器式叢集佈線圖]
+
+
+
+
+
+[[step-4-cable-the-controllers-to-the-front-end-switches]]
+== 步驟 4：將控制器連接至前端交換器
+
+將每個控制器上的資料連接埠（e8a 和 e11a）連接到 HPS 網路上的兩個前端交換器。每個控制器都連接到這兩個交換器，這樣即使遺失一部交換器，也不會中斷資料存取。
+
+前端交換器 A 和前端交換器 B 是兩條備援資料路徑的標籤。它們並不代表特定的交換器連接埠號碼。請使用您所在站台的交換器連接埠規劃圖。
+
+.步驟
+. 將控制器 A 上的 e8a 連接埠和控制器 B 上的 e8a 連接埠連接到前端交換器 A。
++
+*400GbE 光纖電纜*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[400GbE 光纜]
+
++
+image::../media/drw_novus_a90_restricted_switch_a_ieops-3151.svg[前端交換器 A 接線圖]
+
+. 將控制器 A 上的 e11a 連接埠和控制器 B 上的 e11a 連接埠連接到前端交換器 B。
++
+*400GbE 光纖電纜*
+
++
+image::../media/oie_cable100_gbe_qsfp28.png[400GbE 光纜]
+
++
+image::../media/drw_novus_a90_restricted_switch_b_ieops-3152.svg[前端交換器 B 佈線圖]
+
+
+
+
+
+[[step-5-cable-the-storage-shelf-connections]]
+== 步驟 5：連接儲存設備機櫃電纜
+
+將您的 NS224 儲存機櫃連接至適用於 NetApp Novus 儲存系統的 AFF A90 控制器。您可以將機櫃直接連接至控制器，也可以透過一對儲存交換器來連接控制器與機櫃。直連式佈線是標準選項。交換器連接佈線是另一個選項，可讓您連接比控制器儲存設備連接埠直接支援數量更多的機櫃。
+
+如果將機櫃直接連接到控制器，請使用步驟 5a。如果透過儲存設備交換器連接機櫃，請使用步驟 5b。
+
+
+
+[[step-5a-cable-direct-attached-storage-shelves]]
+=== 步驟 5a：連接直連式儲存設備機櫃纜線
+
+透過插槽 9 和 10 中的儲存設備連接埠，將 AFF A90 for NetApp Novus 儲存系統的控制器連接至一個或兩個 NS224 儲存設備機櫃。插槽 9 和 10 中的機櫃儲存設備 I/O 卡為選購配備。請選擇與控制器中安裝的機櫃儲存設備 I/O 卡相符的佈線選項。
+
+如需您的儲存系統支援的最大機櫃數量以及所有佈線選項，請參閱link:https://hwu.netapp.com["NetApp Hardware Universe"^]。
+
+.關於此任務
+* 插槽 9 和插槽 10 中的機櫃儲存設備 I/O 卡是選配的。您的控制器可能只有插槽 9 的卡，也可能同時有插槽 9 和插槽 10 的卡。
+* 每個控制器都連接到每個機櫃上的兩個 NSM 模組。只有一個機櫃時，兩個連線都使用插槽 9 中的 I/O 卡。有兩個機櫃時，連線同時使用插槽 9 和插槽 10 的 I/O 卡。
+* NS224 機櫃可使用 NSM100 或 NSM100B 模組。不同模組類型的機櫃模組連接埠不同：
++
+** NSM100 模組使用 e0a 和 e0b 連接埠。
+** NSM100B 模組使用 e1a 和 e1b 連接埠。
+
+
+* 每個步驟都列出了兩種模組類型的機櫃模組連接埠。請使用與您機櫃中安裝的模組類型相符的連接埠。
+* 機櫃連線僅可使用插槽 9 和 10 中的儲存設備連接埠，且僅限已安裝的卡。插槽 8 和 11 用於前端交換器連線。
+
+
+[role="tabbed-block"]
+====
+.選項 1：一個 NS224 儲存設備機櫃
+--
+僅當每個控制器的插槽 9 中安裝了單一機櫃儲存設備 I/O 卡時才使用此選項。將每個控制器連接到 NS224 機櫃上的兩個 NSM 模組。此選項僅使用四條電纜和插槽 9 連接埠。
+
+*100GbE 直連線*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE QSFP28 銅線]
+
+.步驟
+. 連接控制器 A 的連線：
++
+.. 將控制器 A 連接埠 e9a 連接到 NSM A 連接埠 e0a（NSM100）或 e1a（NSM100B）。
+.. 將控制器 A 連接埠 e9b 連接到 NSM B 連接埠 e0b（NSM100）或 e1b（NSM100B）。
++
+*控制器 A 佈線*
+
++
+image::../media/drw_novus_a90_restricted_storage_a_ieops-3156.svg[控制器 A 連接到單一 NS224 機櫃]
+
+
+
+. 連接控制器 B 的線纜：
++
+.. 將控制器 B 連接埠 e9a 連接到 NSM B 連接埠 e0a（NSM100）或 e1a（NSM100B）。
+.. 將控制器 B 連接埠 e9b 連接到 NSM A 連接埠 e0b（NSM100）或 e1b（NSM100B）。
++
+*控制器 B 佈線*
+
++
+image::../media/drw_novus_a90_restricted_storage_b_ieops-3157.svg[控制器 B 連接到單一 NS224 機櫃]
+
+
+
+
+
+--
+.選項 2：兩個 NS224 儲存設備機櫃
+--
+只有當每個控制器的插槽 9 和插槽 10 中都安裝了機櫃儲存設備 I/O 卡時，才使用此選項。將每個控制器連接到兩個 NS224 機櫃上的兩個 NSM 模組。此選項使用八條電纜。
+
+*100GbE 直連線*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE QSFP28 銅線]
+
+.步驟
+. 連接控制器 A 的連線：
++
+.. 將控制器 A 連接埠 e9a 連接到機櫃 1，NSM A 連接埠 e0a（NSM100）或 e1a（NSM100B）。
+.. 將控制器 A 連接埠 e10b 連接到機櫃 1，NSM B 連接埠 e0b（NSM100）或 e1b（NSM100B）。
+.. 將控制器 A 連接埠 e10a 連接到機櫃 2，NSM A 連接埠 e0a（NSM100）或 e1a（NSM100B）。
+.. 將控制器 A 連接埠 e9b 連接到機櫃 2，NSM B 連接埠 e0b（NSM100）或 e1b（NSM100B）。
++
+*控制器 A 佈線*
+
++
+image::../media/drw_novus_a90_restricted_storage_a_two_shelf_ieops-3158.svg[控制器 A 連接到兩個 NS224 機櫃]
+
+
+
+. 連接控制器 B 的線纜：
++
+.. 將控制器 B 連接埠 e9a 連接到機櫃 1，NSM B 連接埠 e0a（NSM100）或 e1a（NSM100B）。
+.. 將控制器 B 連接埠 e10b 連接到機櫃 1，NSM A 連接埠 e0b（NSM100）或 e1b（NSM100B）。
+.. 將控制器 B 連接埠 e10a 連接到機櫃 2 的 NSM B 連接埠 e0a （NSM100） 或 e1a （NSM100B）。
+.. 將控制器 B 連接埠 e9b 連接到機櫃 2，NSM A 連接埠 e0b（NSM100）或 e1b（NSM100B）。
++
+*控制器 B 佈線*
+
++
+image::../media/drw_novus_a90_restricted_storage_b_two_shelf_ieops-3159.svg[控制器 B 連接到兩個 NS224 機櫃]
+
+
+
+
+
+--
+====
+
+
+[[step-5b-cable-switch-attached-storage-shelves-alternate-option]]
+=== 步驟 5b：為連接交換器的儲存設備機櫃佈線（替代選項）
+
+將控制器和 NS224 儲存設備機櫃連接到一對儲存設備交換器。每個控制器連接到兩個儲存設備交換器，每個機櫃的兩個 NSM 模組也連接到兩個儲存設備交換器。
+
+.關於此任務
+* 儲存設備交換器與 HPS 網路上的前端交換器是分隔的。它們僅將控制器連接至 NS224 儲存設備機櫃。
+* 儲存設備連接使用每個控制器插槽 9 中的機櫃儲存設備 I/O 卡上的 100GbE 連接埠。
+* 將每個控制器的 e9a 連接埠連接到儲存設備交換器 A，將每個控制器的 e9b 連接埠連接到儲存設備交換器 B。
+* 儲存設備交換器 A 和儲存設備交換器 B 是兩條備援儲存設備路徑的標籤。它們並不代表特定的交換器連接埠號碼。請將纜線連接至在 NetApp 核准的佈線工作表中為您的 AFF A90 for NetApp Novus 組態所識別的儲存設備交換器連接埠。請確定工作表與已安裝的交換器型號和參考組態檔案（RCF）版本相符。
+* 請確保用於儲存設備交換器的控制器連接埠已設定為儲存設備模式。
+* NS224 機櫃使用 NSM100 或 NSM100B 模組。NSM100 模組使用連接埠 e0a 和 e0b，而 NSM100B 模組使用連接埠 e1a 和 e1b。每個步驟都會列出兩種模組類型的連接埠。請使用與您機櫃中安裝的模組類型相符的連接埠。
+* 請僅使用經核准用於您的 AFF A90 以進行 NetApp Novus 硬體組態和 ONTAP 版本的儲存設備交換器、交換器軟體和 Storage RCF 版本。在安裝前，請在 link:https://hwu.netapp.com["NetApp Hardware Universe"^] 中確認支援的組合。
+* 有關儲存設備交換器支援的最大機櫃數量和支援的電纜，請參閱link:https://hwu.netapp.com["NetApp Hardware Universe"^]。
+
+
+*100GbE 直連線*
+
+image::../media/oie_cable100_gbe_qsfp28.png[100GbE QSFP28 銅線]
+
+.步驟
+. 將下列控制器儲存設備連接埠連接到儲存設備交換器 A：
++
+** 控制器 A：e9a
+** 控制器 B：e9a
++
+image::../media/drw_novus_a90_restricted_storage_connection_a_ieops-3172.svg[控制器與儲存設備交換器 A 的連接]
+
+
+
+. 將以下控制器儲存設備連接埠連接到儲存設備交換器 B：
++
+** 控制器 A：e9b
+** 控制器 B：e9b
++
+image::../media/drw_novus_a90_restricted_storage_connection_b_ieops-3173.svg[控制器與儲存設備交換器 B 的連接]
+
+
+
+. 將每個機櫃上的以下連接埠連接到儲存設備交換器 A：
++
+** NSM A：e0a（NSM100）或 e1a（NSM100B）
+** NSM B：e0a（NSM100）或 e1a（NSM100B）
++
+image::../media/drw_novus_a90_storage_a_connections_ieops-3174.svg[機櫃連接至儲存設備交換器 A]
+
+
+
+. 將每個機櫃上的以下連接埠連接到儲存設備交換器 B：
++
+** NSM A：e0b（NSM100）或 e1b（NSM100B）
+** NSM B：e0b（NSM100）或 e1b（NSM100B）
++
+image::../media/drw_novus_a90_storage_b_connections_ieops-3175.svg[機櫃連接至儲存設備交換器 B]
+
+
+
+. 對每個額外的機櫃重複步驟 3 和 4。
+
+
+.接下來呢？
+為您的 NetApp Novus 系統的 AFF A90 完成硬體佈線後，您link:install-power-hardware.html["開啟前端交換器和 NetApp Novus 儲存系統的 AFF A90 電源"]。

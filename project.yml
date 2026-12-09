@@ -13,8 +13,10 @@ sidebar:
     url: "/index.html"
   - section: release-notes
   - section: get-started
-  - section: use-ndd
+  - section: use
+  - section: administer
   - section: learn-more
+  - section: get-help
   - title: 常見問題
     url: "/faq-novus.html"
   - title: 法律聲明

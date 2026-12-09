@@ -1,0 +1,111 @@
+---
+permalink: install-a90-novus/a90-novus-cable-overview.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, cable, overview, cabling, hardware, switches, switchless, controllers 
+summary: 審查為您的 NetApp Novus 儲存系統進行 AFF A90 佈線所支援的前端交換器、纜線類型和 NS224 儲存設備機櫃連線。 
+---
+= 適用於您 NetApp Novus 儲存系統的 AFF A90 支援組態
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+了解適用於 NetApp Novus 儲存系統的 AFF A90 支援的硬體元件與佈線選項，包括相容的前端交換器、NS224 儲存設備機櫃，以及正確進行系統設定所需的纜線類型。
+
+
+
+[[supported-aff-a90-for-netapp-novus-cabling-configuration]]
+== 支援 NetApp Novus 佈線組態的 AFF A90
+
+適用於 NetApp Novus 儲存系統的 AFF A90 是 Novus 部署中的 ONTAP 資料伺服器。該部署至少需要兩個控制器，以組成一個 HA 配對。每個 HA 配對都是一個雙節點無交換器式叢集。控制器之間直接連接以傳輸 HA 和叢集流量，並透過兩個前端交換器連接以傳輸資料流量。前端交換器是高效能儲存設備（HPS）網路的儲存側葉交換器，負責在控制器和 Novus Data Director（NDD）伺服器之間傳輸資料流量。
+
+每個適用於 NetApp Novus 控制器的 AFF A90 上的 e8a（插槽 8）和 e11a（插槽 11）連接埠以 400GbE 運作，並連接至分隔的前端交換器。每個前端交換器都連接到 HPS 網路的兩個骨幹交換器，在控制器和 NDD 伺服器之間提供備援路徑。骨幹交換器透過其另一側的葉交換器連接到 NDD 伺服器。如需 HPS 網路架構的範例，請參閱 link:../get-started/deployment-example.html["Novus 儲存系統部署範例"]。如需連接步驟，請參閱 link:install-cable.html["為 NetApp Novus 硬體的 AFF A90 連接纜線以進行網路連線"]。
+
+
+NOTE: 適用於 NetApp Novus 儲存系統的 AFF A90 僅支援無交換器 HA 和叢集連線。請勿使用叢集或 HA 交換器。無交換器僅適用於 HA 和叢集連線。您仍然必須將每個控制器連接到 HPS 網路上的兩個前端交換器，以進行資料傳輸。
+
+每個適用於 NetApp Novus 的 AFF A90 HA 配對也支援一或兩個 NS224 儲存設備機櫃。您可以將每個控制器直接接線至機櫃上的 NSM 模組，因此機櫃連線不使用交換器。作為額外的選項，您可以透過一對儲存設備交換器將控制器和機櫃接線，以連接更多機櫃。儲存設備交換器與前端交換器是分隔的。
+
+image:../media/drw_a90_novus_cable_overview_ieops-3154.svg["適用於 NetApp Novus 儲存系統的 AFF A90 佈線範例，寬度=1000px"]
+
+
+
+[[ndd-server-connections]]
+== NDD 伺服器連線
+
+NDD 伺服器的纜線連接與控制器是分開的，本主題中列出的控制器纜線不適用於它們。NDD 伺服器不會直接連接至控制器。至少三部 NDD 伺服器中的每一部，都會透過其兩個 400GbE NIC 連接至 HPS 網路上的兩個不同葉交換器，因此遺失一個連結或交換器不會中斷存取。架構必須讓每部 NDD 伺服器都能連線至控制器資料 LIF。用戶端接著會直接將檔案資料傳輸至控制器，而非透過 NDD 伺服器。
+
+對於 NDD 伺服器介面名稱、交換器連接埠和纜線零件編號，請使用您核准的站台佈線計畫。如需 NDD 需求的相關資訊，請參閱 link:../get-started/requirements.html#novus-data-director["Novus 的要求"] 中的 Novus Data Director 一節。
+
+
+
+[[ndd-server-hardware-specifications]]
+== NDD 伺服器硬體規格
+
+NDD 伺服器是經過認證的第三方 x86 伺服器。每台 NDD 伺服器必須符合以下硬體規格。
+
+[cols="1,2"]
+|===
+| 元件 | 規格 
+
+
+| CPU | 單插槽 x86，128 核心 
+
+
+| 記憶體 | 1 TB RAM 
+
+
+| 儲存架構網路介面卡（NIC） | 每個 NDD 伺服器兩個 400GbE 連接埠 
+
+
+| 中繼資料持久性 | 本機 NVMe 磁碟機 
+
+
+| NVMe 保護 | 鏡像（RAID1） 
+
+
+| 安全硬體 | 可信任平台模組（TPM），用於保存中繼資料加密金鑰 
+
+
+| 部署單位 | 每個節點群組三部 NDD 伺服器 
+|===
+
+
+[[supported-hardware-components]]
+== 支援的硬體元件
+
+審查適用於 NetApp Novus 儲存系統的 AFF A90 的相容前端交換器和纜線類型。
+
+[cols="2,2,3,6"]
+|===
+| *控制器機櫃* | *磁碟櫃* | *支援的交換器* | *支援的纜線* 
+
+
+ a| 
+* 適用於 NetApp Novus 的 AFF A90
+
+ a| 
+NS224
+ a| 
+* 相容的 100G/400G 前端交換器
+* 用於連接交換器的儲存設備機櫃的儲存設備交換器。
++
+
+NOTE: 有關支援的交換器，請參閱 https://hwu.netapp.com["NetApp Hardware Universe"^]。
+
+
+ a| 
+* 400GbE QSFP112 DR4 光模組，採用 MPO-12 APC 光纖（HA 連接）
+* 100GbE QSFP-to-QSFP 銅直連纜線（叢集連線）
+* 100GbE 纜線（磁碟櫃至控制器的連線）
+* 100GbE 纜線（控制器與磁碟櫃至儲存設備交換器的連線，適用於連接交換器的儲存設備機櫃）
+* 400GbE QSFP112 DR4 光模組，採用 MPO-12 APC 光纖（HPS 網路上的控制器到前端交換器連接）
+* 用於管理連接的 RJ-45 電纜
+
+
+|===
+請在 https://hwu.netapp.com["NetApp Hardware Universe"^]中確認您組態的纜線零件號碼。
+
+.接下來呢？
+在審查了支援的系統配置和硬體組件之後，link:install-network-reqs.html["審查您的 NetApp Novus 儲存系統 AFF A90 的網路需求"]。

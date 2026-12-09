@@ -16,3 +16,35 @@ entries:
   url: "/get-started/novus-multitenancy.html"
 - title: Novus 部署範例
   url: "/get-started/deployment-example.html"
+- title: 安裝適用於 NetApp Novus 的 AFF A90
+  entries:
+  - title: 安裝工作流程
+    url: "/install-a90-novus/install-overview.html"
+  - title: 審查硬體需求
+    url: "/install-a90-novus/install-requirements.html"
+  - title: 準備安裝
+    url: "/install-a90-novus/install-prepare.html"
+  - title: 安裝交換器和硬體
+    url: "/install-a90-novus/install-hardware.html"
+  - title: 佈線
+    entries:
+    - title: 查看支援的配置
+      url: "/install-a90-novus/a90-novus-cable-overview.html"
+    - title: 收集網路資訊
+      url: "/install-a90-novus/install-network-reqs.html"
+    - title: 纜線硬體
+      url: "/install-a90-novus/install-cable.html"
+  - title: 開啟交換器與系統電源
+    url: "/install-a90-novus/install-power-hardware.html"
+- title: 部署 NetApp Novus
+  entries:
+  - title: 了解如何部署 Novus
+    url: "/deploy/learn-deploy.html"
+  - title: 安裝 Novus Deploy Manager
+    url: "/deploy/deploy-install.html"
+  - title: 設定 ONTAP 資料伺服器
+    url: "/deploy/deploy-config-ods.html"
+  - title: 設定 Novus Data Directors
+    url: "/deploy/deploy-config-ndd.html"
+  - title: 驗證 Novus 部署
+    url: "/deploy/deploy-config-validate.html"

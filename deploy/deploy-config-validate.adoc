@@ -1,0 +1,150 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-config-validate.html 
+keywords: novus, deploy manager, validate, validate deployment, health checks 
+summary: 您應該驗證 Novus 部署，以確認其健全狀況良好，並且用戶端能夠存取租戶命名空間。 
+---
+= 驗證 Novus 部署
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您應該驗證 Novus 部署，以確認其健全狀況良好，並且用戶端能夠存取租戶命名空間。
+
+.關於此任務
+對部署中的每個租戶分別進行驗證，方法是對每個租戶重複執行用戶端步驟。用戶端步驟僅使用標準 Linux 命令，因此 Novus 不需要在儲存設備用戶端上安裝任何 Novus 特有的軟體。由於驗證程序會將檔案寫入租戶命名空間，請在測試目錄中執行驗證，並在完成後移除測試檔案。如果某項檢查失敗，請修正原因並再次執行檢查，並且在所有檢查都通過之前，請勿簽署交接單。
+
+驗證過程涵蓋整個解決方案，並按照用戶端通常的使用順序進行。您需要完成以下任務：
+
+* 在 Deploy Manager 中執行健全狀況檢查
+* 從儲存設備用戶端裝載租戶命名空間
+* 將檔案寫入命名空間並將其列出
+* 記錄結果
+
+
+.開始之前
+請確定您已依照 link:../get-started/requirements.html["Novus 的要求"] 以及 xref:./learn-deploy.adoc[了解如何部署 Novus] 中的說明準備好部署環境。您還需要完成 Novus 的 AFF A90 和 NDD 伺服器的部署步驟。此外，您還需要下列項目：
+
+* 已完成 Novus 和 NDD 部署的 AFF A90。ONTAP 叢集和租戶必須顯示 *就緒* 狀態。請參閱 xref:./deploy-config-ods.adoc[為 Novus ONTAP 資料伺服器叢集設定 AFF A90] 和 xref:./deploy-config-ndd.adoc[部署 Novus Data Director 軟體]。
+* Deploy Manager 位址和可登入帳戶的憑證。
+* 一個可用且正在運行的 Linux 儲存設備用戶端，具備以下條件：
++
+** NFS v4 用戶端
+** 透過 TCP 連接埠 2049 網路存取租戶的虛擬 IP 位址，以及 Novus 資料路徑的 AFF A90
+** 解析 NDD 伺服器主機名稱的能力
+** root 存取權或可執行  `mount` 命令的帳戶
+
+
+* 您要驗證的每個租戶的虛擬 IP 位址。如果租戶共享一個虛擬 IP 位址，則為每個租戶的 NFS 連接埠。
+* 待驗證的租戶名稱。
+
+
+[NOTE]
+====
+如果某個步驟失敗，請使用下列資訊找出原因：
+
+* 如果裝載傳回 `ECONNREFUSED`，則表示租戶的虛擬 IP 位址未在 NDD 伺服器上設定。
+* 如果裝載停滯或返回 `NFS4ERR_DELAY`，則表示 NDD 伺服器尚未準備就緒或仍在寬限期內。請稍等片刻，然後重試。
+* 如果裝載成功但 I/O 限制在 64 KiB，則表示用戶端在裝載時鎖定了較小的傳輸大小。取下命名空間，待營運者修復資料伺服器後再重新裝載。
+* 如果裝載失敗或停止回應，請確定從用戶端到 TCP 連接埠 2049 上虛擬 IP 位址的網路路徑已開啟，且 NDD 伺服器健全狀況良好。
+
+
+====
+.步驟
+. 在瀏覽器中，導覽至 Deploy Manager 並登入：
++
+`\https://<FQDN_OR_IPADDR>:5011`
+
+. 在左側窗格中，選擇 *日誌記錄*。
+. 選擇 *重新整理* 以執行檢查。
++
+Deploy Manager 執行下列檢查：
+
++
+[cols="1,3"]
+|===
+| 檢查 | 它證實了什麼 
+
+
+| 中繼資料資料庫複寫狀態 | 中繼資料儲存區會在 NDD 伺服器之間進行複寫。 
+
+
+| MDS 伺服器連線 | Deploy Manager 可以連線至每個 NDD 伺服器。 
+
+
+| AFF A90 用於 Novus 連線 | Deploy Manager 可以連線至 Novus 叢集中的每個 AFF A90。 
+|===
+. 請審查結果。
++
+所有檢查必須顯示 *通過*。如果檢查顯示其他狀態，請修正原因，選擇 *重新整理*，並確認檢查通過後再繼續。
+
+. 在儲存設備用戶端上，為租戶建立一個安裝點：
++
+`mkdir -p /mnt/<tenant>`
+
+. 使用租戶的虛擬 IP 位址裝載租戶命名空間：
++
+`mount -t nfs4 -o proto=tcp,minorversion=1 <tenant_vip>:/ /mnt/<tenant>`
+
++
+*範例*
+
++
+`mount -t nfs4 -o proto=tcp,minorversion=1 10.4.1.20:/ /mnt/tenant1`
+
++
+如果租戶共享虛擬 IP 位址，請將 `port=<nfs_port>`新增至裝載選項。第一個租戶使用連接埠 2049，第二個使用 2050，依此類推，按租戶順序排列。
+
+. 確認命名空間已裝載：
++
+`nfsstat -m`
+
++
+輸出列出租戶的虛擬 IP 位址和裝載選項。裝載命令傳回 0。
+
+. 將測試檔案寫入命名空間：
++
+.. 建立測試目錄：
++
+`mkdir /mnt/<tenant>/validation`
+
+.. 將檔案複製到該目錄，或寫入一個檔案：
++
+`dd if=/dev/zero of=/mnt/<tenant>/validation/testfile bs=1M count=1024`
+
+
+
+. 列出命名空間中的檔案：
++
+`ls -l /mnt/<tenant>/validation`
+
++
+測試檔案以預期大小出現在清單中。每個命令都回傳 0。
+
+. 選用：確認用戶端直接從資料伺服器讀取資料，而不是將所有 I/O 透過 NDD 伺服器傳送。
++
+`grep -E 'LAYOUTGET|GETDEVICEINFO|LAYOUTCOMMIT' /proc/self/mountstats`
+
++
+寫入檔案後，計數大於零。即使讀取和寫入正常運作，計數為零也表示用戶端未被授予資料路徑佈局。在這種情況下，請先要求營運者檢查資料伺服器，然後再繼續。
+
+. 移除測試檔案並取下命名空間：
++
+`rm -r /mnt/<tenant>/validation`
+
++
+`umount /mnt/<tenant>`
+
+. 對每個租戶重複步驟 5 至 11。
+. 記錄結果以便簽字確認交接給營運者。記錄以下內容：
++
+** 驗證日期和執行者的姓名
+** 每次 Deploy Manager 檢查的結果（全部為 *Pass*）
+** 對於每個租戶，您裝載的虛擬 IP 位址，並確認檔案已寫入並列出
+** 如果您設定了可觀測性，Grafana 中的計量狀態
+** 您發現的任何問題以及您如何修正它們
+
+
+

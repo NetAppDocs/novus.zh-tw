@@ -1,0 +1,24 @@
+---
+section: administer
+title: 管理
+entries:
+- title: 管理和監控租戶
+  entries:
+  - title: 管理租戶命名空間
+    url: "/administer/manage-tenant-namespaces.html"
+  - title: 監控租戶命名空間
+    url: "/administer/monitor-tenant-namespaces.html"
+  - title: 檢視 Novus 租戶部署及其資料伺服器節點
+    url: "/administer/view-tenant-deployments.html"
+- title: 新增 Novus Data Director 節點群組
+  url: "/administer/add-ndd-node-group.html"
+- title: 檢視並移除 Novus Data Director 節點
+  url: "/administer/manage-ndd-nodes.html"
+- title: 管理 NetApp Novus 系統的 AFF A90
+  url: "/administer/manage-a90-systems.html"
+- title: 升級
+  entries:
+  - title: 升級 ONTAP 軟體
+    url: "/administer/upgrade-ontap.html"
+  - title: 升級 NDD 軟體
+    url: "/administer/upgrade-ndd.html"

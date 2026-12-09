@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: use/set-tenant-qos.html 
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager 
+summary: 在 Deploy Manager 中新增租戶時，設定租戶命名空間的讀取和寫入處理量，以便租戶獲得您分配的效能。 
+---
+= 為 Novus 租戶命名空間設定 QoS
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+如果您需要確保現有租戶的效能，請為該租戶的命名空間設定讀取和寫入處理量，即服務品質（QoS）。
+
+.關於此任務
+一個租戶對應一個命名空間。命名空間的 QoS 設定是「租戶詳細資料」中的「讀取處理量」和「寫入處理量」值。
+
+Novus Deploy Manager 在租戶的 SVM 上設定共享的 QoS 上限，並在每個 FlexVol Volume 上設定 QoS 下限。
+
+單一節點最高可支援 50 GB/s 的讀取處理量和 15 GB/s 的寫入處理量。例如，如果選擇兩個節點，叢集將顯示 100 GB/s 的讀取處理量和 30 GB/s 的寫入處理量。
+
+.步驟
+. 開啟 Novus Deploy Manager。
+. 在「配置」頁面的「租戶」下，選擇「新增詳細資料」。
++
+如果命名空間是供新租戶使用，請先選擇 *新增租戶*。
+
+. 在 *租戶詳細資料* 中，於 *命名空間* 下，選擇 *建立新的 ODS 租戶*。
+. 選擇 ONTAP 資料伺服器叢集和節點。
+. 輸入*讀取處理量（GB/s）*和*寫入處理量（GB/s）*值。
+. 輸入 SVM 名稱、資料連接埠、子網路、閘道和 LIF 位址。
+. 選擇 *Save*。
+
+
+.結果
+Deploy Manager 為租戶的 SVM 設定共享的 QoS 上限，並為每個 FlexVol Volume 設定 QoS 下限。

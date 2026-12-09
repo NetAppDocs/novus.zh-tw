@@ -1,0 +1,140 @@
+---
+sidebar: sidebar 
+permalink: install-a90-novus/install-network-reqs.html 
+keywords: aff a90 for netapp novus, novus, network requirements, hps network, high-performance storage, front-end switches, roce, vlan, mtu, bgp, data director 
+summary: 在安裝適用於 NetApp Novus 儲存系統的 AFF A90 之前，請收集網路資訊並確認您的 HPS 網路、NDD 伺服器、存取和佈線要求已符合。 
+---
+= 適用於 NetApp Novus 儲存系統的 AFF A90 網路需求
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+記錄連接到 AFF A90 for NetApp Novus 儲存系統的每個網路所需的資訊，並確保您的高效能儲存設備（HPS）網路符合 RDMA 資料流量的要求。
+
+在您部署 NetApp Novus 之前，您的網路管理員必須完成交換器組態、VLAN、路由、存取控制清單（ACL）和 BGP 對等節點。NetApp Novus 部署不會設定您的交換器。
+
+
+
+[[gather-network-information]]
+== 收集網路資訊
+
+在為 NetApp Novus 儲存系統安裝 AFF A90 之前，請收集所需的網路資訊。
+
+* 節點管理 IP 位址（每個控制器一個）和控制器的憑證
++
+當您 link:install-power-hardware.html#step-5-prepare-for-the-netapp-novus-deployment["為 NetApp Novus 部署做好準備"] 時，您會指派節點管理 IP 位址。控制器透過乙太網路服務連接埠（扳手圖示）進行代管。在 HA 配對的兩個控制器上使用相同的憑證。
+
++
+請參閱 https://hwu.netapp.com["Hardware Universe"^]以取得最新資訊。
+
+* 管理網路 CIDR 和閘道 IP 位址
+* 每個 HA 配對的叢集管理 IP 位址
++
+叢集管理 IP 位址是叢集管理員用於存取管理儲存設備虛擬機器並管理叢集的叢集管理介面的唯一 IP 位址。您可以從組織內負責指派 IP 位址的系統管理員取得此 IP 位址。
+
+* 三個 Novus Data Director（NDD）伺服器各自的管理 IP 位址，以及所有適用交換器的管理 IP 位址。
+* 資料 IP 位址
++
+每個資料邏輯介面（LIF）都需要一個唯一的 IP 位址。預設情況下，每個租戶儲存設備 VM 在連接埠 e8a 上有一個資料 LIF，在連接埠 e11a 上也有一個資料 LIF。
+
+* 租戶 VLAN ID、資料子網路 CIDR、閘道以及任何靜態路由
++
+為每個 ONTAP 叢集中的每個租戶使用一個資料 VLAN、子網路和閘道。在叢集的資料連接埠之間共用該 VLAN。在 HA 配對的兩個控制器之間保持相同的 Layer 2 廣播網域，以便 LIF 可以容錯移轉。
+
+* DNS 網域名稱
+* DNS 名稱伺服器 IP 位址
+* NTP 伺服器 IP 位址
+
+
+
+
+[[network-requirements-for-the-hps-network]]
+== HPS 網路的網路需求
+
+HPS 網路負責在您的用戶端、NDD 伺服器和儲存系統控制器之間傳輸資料流量。兩個前端交換器是 HPS 網路的儲存側葉交換器，您需將每個控制器連接至這兩個交換器。儲存系統支援任何相容的 100G/400G 前端交換器。如需交換器安裝步驟，請參閱 link:install-hardware.html["將前端交換器和適用於 NetApp Novus 硬體的 AFF A90 安裝在機櫃或機架中"]。
+
+請確保 HPS 網路符合以下要求：
+
+* 網路必須支援控制器資料連接埠（e8a 和 e11a）的 400GbE 連線。
+* 網路必須支援您的用戶端與儲存系統資料介面之間的端點對端點 RoCEv2。
+* 優先權流程控制（PFC）和明確壅塞通知（ECN）必須在整個架構中一致地設定。
++
+預設情況下，控制器資料連接埠 e8a 和 e11a 在 PFC 佇列 3 上使用 PFC 流程控制。
+
+* 整個網路路徑必須支援 9000 位元組的預設 ONTAP 資料 MTU，加上任何封裝例行成本。
+* 網路必須提供不超額分配的 RDMA 頻寬。
+* 連接埠 e8a 和 e11a 不得設定為介面群組或 LACP 綁定。綁定連接埠不支援基於 RDMA 的 NFSv3。
+* 您的客戶端必須能夠存取儲存系統的 NDD 服務位址和資料 LIF。客戶端直接向 ONTAP 資料伺服器讀取和寫入檔案資料，因此僅存取 NDD 是不夠的。
+
+
+
+
+[[network-requirements-for-the-ndd-servers]]
+== NDD 伺服器的網路需求
+
+NDD 伺服器是執行中繼資料服務的分隔伺服器。由您或您的合作夥伴提供。它們不屬於 AFF A90 for NetApp Novus 儲存系統，也不是部署主機。NDD 伺服器會個別安裝與設定，因此本節僅列出 NDD 伺服器的先決條件。請確保 NDD 伺服器符合以下要求：
+
+* 每個 Novus 部署至少需要三台 NDD 伺服器。三台 NDD 伺服器至少支援一個 HA 配對，因此您不需要為每個控制器都配備三台伺服器。
+* 這三台 NDD 伺服器必須位於三個分隔的故障域中。
+* NDD 伺服器必須是符合 NetApp 規範的 x86 伺服器。建議生產環境使用裸機伺服器。虛擬機器需要 NetApp 核准。
+* 每個 NDD 伺服器必須配備兩個具有 OSFP 連接埠的 400GbE 網路介面卡（NIC）。
+* 每台 NDD 伺服器必須執行 RHEL 9.8。在部署 NetApp Novus 之前，請在每台 NDD 伺服器上安裝作業系統並設定主機連網。
+
+
+在您訂購伺服器之前，請與您的 NetApp 帳戶團隊確認伺服器型號、CPU 組態、韌體、網路卡和規模。
+
+收集以下關於三台實體 NDD 伺服器的資訊：
+
+* NDD 伺服器和交換器之間每個 eBGP 對等關係工作階段的 /31 點對點前綴。
+* NDD 服務任播虛擬 IP （VIP） 位址，以 /32 前綴進行通告。
+* 每個 BGP 對等體的本機和對等 IP 位址、本機和對等 AS 號碼、VLAN 資訊和 BFD 設定。
+
+
+
+
+[[access-requirements]]
+== 存取要求
+
+部署主機和 Novus 控制平面是不同的元件，具有不同的存取需求。
+
+部署主機:: 這台 Linux 電腦包含部署腳本、組態檔、軟體套件和工具。您將在此主機上執行部署。它會先部署適用於 NetApp Novus 儲存系統的 AFF A90，然後再部署 NDD 伺服器。部署腳本需要 Python 3.10 或更新版本。
+Novus 控制平面:: 管理軟體負責協調 AFF A90 上適用於 NetApp Novus 儲存系統和 NDD 伺服器的 Novus 庫存、資源放置與資源配置。Novus 控制平面並非脊葉交換器的路由控制平面。控制平面存取要求僅在您使用 Novus 控制平面時適用。
+
+
+請確保部署主機具有以下存取：
+
+* 存取所有控制器的管理介面，包括節點管理位址，以及建立叢集後每個 HA 配對的叢集管理位址。您還需要有效的 ONTAP 系統管理員憑證。
+* 儲存系統的資料 LIF 位址。部署會使用這些位址，在 NDD 部署組態中定義 NFS 匯出位置 (`<data-LIF-IP>:/<volume>`）。
+* 需要透過網路存取資料 LIF 位址。僅有管理存取是不夠的。
+* 需要透過 SSH 存取所有三台 NDD 伺服器（預設 TCP 連接埠 22）。該帳戶必須擁有安裝軟體包和設定本機儲存設備的權限，且無需額外輸入密碼。
+
+
+如果您使用 Novus 控制平面，請確保它具有以下存取：
+
+* 透過 HTTPS（TCP 連接埠 443）存取每個 HA 配對的叢集管理介面。
+* 透過 SSH（預設 TCP 連接埠 22）存取 NDD 伺服器的管理介面。
+
+
+請確保以下存取也可用：
+
+* 每個 NDD 伺服器都可以透過 TCP 連接埠 2049 存取儲存系統的每個資料 LIF。NDD 伺服器測試掛載 NFS 匯出、驗證寫入存取，並將磁碟區註冊為資料存放區。
+* NDD 軟體使用 TCP 連接埠 2049、50051 和 1186。
+* 用戶端和 NDD 伺服器可以存取 AFF A90 for NetApp Novus 儲存系統資料 LIF 上的 NFS over RDMA 服務。使用租戶範圍的匯出原則來隔離租戶存取。
+
+
+
+
+[[cabling-requirements]]
+== 佈線要求
+
+* 您擁有適用於儲存系統和前端交換器的適當數量與類型的纜線和纜線接頭。請參閱 https://hwu.netapp.com["Hardware Universe"^]。
+* 您擁有用於連接控制器和前端交換器的合適 400GbE 纜線。每個連結兩端的收發器和纜線必須相互相容，並由交換器廠商支援。
+
+
+.接下來呢？
+在審查了網路需求之後，您link:install-cable.html["為您的 AFF A90 控制器連接纜線，以用於 NetApp Novus 儲存系統"]。

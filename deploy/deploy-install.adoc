@@ -1,0 +1,90 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-install.html 
+keywords: novus, deploy manager, install, installation, install.sh, deployment host, systemctl, port 5011, port 5012 
+summary: 您可以透過解壓縮軟體包並執行安裝程式，在 Linux 部署主機上安裝 Novus Deploy Manager。驗證服務正在運作後，即可在瀏覽器介面登入，開始 Novus 部署。 
+---
+= 安裝並啟動 Novus Deploy Manager
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您可以透過解壓縮軟體包並執行安裝程式，在 Linux 部署主機上安裝 Novus Deploy Manager。驗證服務正在運作後，即可在瀏覽器介面登入，開始 Novus 部署。
+
+.開始之前
+請確保您的部署環境符合 link:../get-started/requirements.html["Novus 的要求"] 以及 xref:./learn-deploy.adoc[了解如何部署 Novus] 中所述的要求，包括安裝 Docker 的要求。此外，您還需要下列項目：
+
+* 在部署主機上具有 root 存取權或 `sudo`特權的使用者帳戶
+* 瀏覽器將用來連線至 Deploy Manager 的主機名稱或 IP 位址
+* 允許執行瀏覽器的工作站存取部署主機上的 TCP 連接埠 5011 和 5012 的網路路徑
+* 支援的網頁瀏覽器
+
+
+.步驟
+. 請在 `\https://mysupport.netapp.com/`下載所需版本的 *NetApp Novus* 套件，並確保在繼續之前驗證 Checksum。
+. 以  `root` 身分或以具有  `sudo` 權限的使用者身分登入部署主機。
+. 解壓縮 Deploy Manager 套件：
++
+`tar xzf NetApp_Novus_Deploy_Automation_1.0.0_linux_x64.tar.gz`
+
+. 切換到解壓縮後的目錄：
++
+`cd NetApp_Novus_Deploy_Automation_1.0.0_linux_x64`
+
+. 執行安裝程式：
++
+`sudo ./install.sh`
+
++
+安裝程式會提示輸入瀏覽器用於連線至 Deploy Manager 的主機名稱或 IP 位址。它會建立自我簽署憑證，將 Deploy Manager 安裝在 `/opt/netapp/novus-deploy-automation`，並啟動 `netapp-novus-deploy-automation`服務。
+
++
+若要無需提示即可安裝，請在命令列中設定主機名稱：
+
++
+`sudo NOVUS_HOSTNAME=<host_name_or_ip> INSTALL_NON_INTERACTIVE=1 ./install.sh`
+
+. 請確認服務正在運作：
++
+`sudo systemctl status netapp-novus-deploy-automation`
+
++
+狀態應為 `active (running)`。
+
+. 驗證 REST API 是否回應：
++
+`curl -sk \https://localhost:5012/health`
+
++
+回應應為 JSON 物件，指出服務的健全狀況：
+
++
+`{"ok":true,"service":"novus-deploy-automation"}`
+
+. 驗證瀏覽器介面是否有回應：
++
+`curl -sk -o /dev/null -w '%{http_code}\n' \https://localhost:5011/`
+
++
+該命令應傳回 `200`。
+
+. 在瀏覽器中，導覽至 Deploy Manager 位址：
++
+`\https://<host_name_or_ip>:5011`
+
++
+*範例*
+
++
+`\https://deploy01.example.com:5011`
+
++
+您的瀏覽器會顯示憑證警告，因為在您安裝自己的憑證之前，Deploy Manager 會使用自簽署憑證；請接受警告以繼續。
+
+. 使用使用者名稱 `admin`和密碼 `admin`登入，然後在出現提示時變更密碼。
+
+
+.接下來
+登入後，您可以使用 Deploy Manager 部署您的 AFF A90 for Novus 叢集。ONTAP 部署成功完成後，即可部署 NDD 伺服器。

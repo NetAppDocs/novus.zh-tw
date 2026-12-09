@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-config-ndd.html 
+keywords: novus, deploy manager, ndd, novus data director, provision, tenants, namespace, site configuration, ebgp, vlan 
+summary: '您可以使用 Novus Deploy Manager 在 NDD 伺服器上安裝 Novus Data Director (NDD) 軟體，設定租戶，並將伺服器連接到 AFF A90 以使用 Novus 儲存設備。部署完成後，每個租戶將擁有一個命名空間，儲存設備用戶端可以使用 NFS v4 裝載該命名空間。' 
+---
+= 部署 Novus Data Director 軟體
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您可以使用 Novus Deploy Manager 在 NDD 伺服器上安裝 Novus Data Director (NDD) 軟體，設定租戶，並將伺服器連接到 AFF A90 以使用 Novus 儲存設備。部署完成後，每個租戶將擁有一個命名空間，儲存設備用戶端可以使用 NFS v4 裝載該命名空間。
+
+.關於此任務
+Deploy Manager 完成以下任務：
+
+* 在每個 NDD 伺服器上安裝 NDD 軟體
+* 為每部伺服器上的中繼資料服務準備儲存設備
+* 在每台伺服器上設定 eBGP 和 VLAN 連網
+* 將 NDD 伺服器（中繼資料層）連接至 Novus 磁碟區的 AFF A90（資料層）
+* 為每個租戶資源配置命名空間
+* 部署會清除您在每部 NDD 伺服器上選擇的磁碟機。請僅選擇未使用的磁碟機。
+* 只有在部署尚未完成且未執行時，才能編輯部署的詳細資訊。
+* 如果部署失敗，請修正原因並重新執行。已完成的步驟不會重複執行。
+
+
+.開始之前
+請確保您已在 xref:./learn-deploy.adoc[了解如何部署 Novus] 中完成 NDD 伺服器、網路和站台資訊的準備工作。此外，您還需要下列項目：
+
+* NDD 伺服器必須執行 RHEL 9.8 或更新版本，並搭配 NFS v4。
+* Deploy Manager 已安裝並正在執行。請參閱xref:./deploy-install.adoc[安裝並啟動 Novus Deploy Manager]。
+* Novus 叢集中至少有一台 AFF A90 處於就緒狀態。請參閱 xref:./deploy-config-ods.adoc[為 Novus ONTAP 資料伺服器叢集設定 AFF A90] 以取得更多資訊。
+* 有足夠未指派的 AFF A90 for Novus 節點，以滿足每個租戶的處理量目標。每個 AFF A90 for Novus 節點最高可提供 50 GB/s 的處理量，且指派給一個租戶的節點無法由另一個租戶使用。
+* 每個租戶需要三台 NDD 伺服器：一台主要伺服器和兩台複本伺服器。請記下每台伺服器的管理 IP 位址。Deploy Manager 使用這三個位址來資源配置租戶。
+* 尚未在 Deploy Manager 中使用的租戶名稱和 IP 位址。複製的名稱或 IP 位址將被拒絕。
+* NDD 伺服器的 SSH 使用者名稱和密碼。
+* 每個租戶的目標處理量（以 GB/s 為單位）。
+* 選用：每個租戶最多三個用戶端 IP 位址。Deploy Manager 僅保留這些位址以供參考。
+
+
+.步驟
+. 在瀏覽器中，前往 Deploy Manager 並登入：
++
+`\https://<host_name_or_ip>:5011`
+
+. 在左側窗格中，選擇 *Novus Data Directors*。
+. 在頁面右側，選擇 *資源配置 Novus Data Director*。
+. 新增要部署的租戶。
+. 輸入 NDD 伺服器的站台組態。
++
+使用您在 xref:./learn-deploy.adoc[了解如何部署 Novus] 中收集的資訊，包括伺服器位址、SSH 使用者、磁碟機、網路介面和 eBGP 設定。
+
+. 在第一個租戶旁邊，選擇 *新增詳細資料*。
+. 提供租戶詳細資料：
++
+[cols="1,3"]
+|===
+| 項目 | 您提供的項目 
+
+
+| Name | 租戶名稱。 
+
+
+| 管理位址 | 主伺服器、複本 1 和複本 2 的管理 IP 位址。主伺服器是這三台中的第一台。 
+
+
+| 面向用戶端的位址 | 主伺服器、複本 1 和複本 2 的面向用戶端 IP 位址。 
+
+
+| SSH 憑證 | NDD 伺服器的 SSH 使用者名稱和密碼。 
+
+
+| 處理量目標 | 目標處理量以 GB/s 為單位。此目標決定 Deploy Manager 為租戶預留多少個適用於 Novus 的 AFF A90 節點。 
+
+
+| AFF A90 用於 Novus 節點預留 | 適用於服務租戶的 Novus 節點的 AFF A90。其他租戶已在使用的節點將不予提供。 
+|===
++
+
+NOTE: AFF A90 為 Novus 節點預留的處理量，每個節點最高可達 50 GB/s。當沒有足夠的可用節點來滿足目標時，Deploy Manager 會拒絕租戶。
+
+. 選擇 *Save*。
+. 針對每個額外的租戶重複步驟 6 至 9。
+. 檢閱站台組態和每個租戶的詳細資訊。
++
+若要變更值，請選取 *編輯詳細資料*。
+
+. 選擇 *部署*。
+. 在部署視窗中監控進度。
++
+視窗會在執行時列出每個步驟。
+
+. 部署完成後，驗證結果。
++
+部署成功後，部署視窗將自動關閉，每個租戶都會出現在 *Novus Data Directors* 頁面的清單表中，狀態為 *Ready*。
+
++
+如果部署失敗，狀態為 *失敗*，進度視窗會顯示失敗的步驟。請修正問題，然後重新執行部署。
+
+. 選用：確認用戶端可以存取該命名空間。在儲存設備用戶端上，使用租戶的虛擬 IP 位址裝載該命名空間，然後向其中寫入一個檔案：
++
+`mount -t nfs4 -o proto=tcp,minorversion=1 <tenant_vip>:/ /mnt/<tenant>`
+
+
+
+.接下來
+租戶處於 _Ready_ 狀態後，確認叢集健全狀況良好，且用戶端可以寫入命名空間。

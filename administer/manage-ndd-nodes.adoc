@@ -1,0 +1,168 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-ndd-nodes.html 
+keywords: novus, novus data director, ndd, node, status, view, remove, drain, force-remove, node leave 
+summary: 檢視 Novus 叢集中 Novus Data Director 節點的狀態，並在故障後或緊急情況下永久移除節點。 
+---
+= 檢視並移除 Novus Data Director 節點
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您可以檢視 Novus Data Director (NDD) 節點的狀態，以確定您的叢集是否健全，並移除不健全或不再需要的節點。
+
+.開始之前
+您可以存取 NDD 命令列介面。
+
+
+
+[[view-ndd-node-status]]
+== 檢視 NDD 節點狀態
+
+檢視 NDD 節點的狀態可以顯示哪些節點處理中繼資料流量以及叢集是否健全。可用於根本原因分析和故障排除工作。
+
+.步驟
+. 檢查所有節點的狀態：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+. （選用）檢查一個節點的狀態：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <node-address> -- status
+----
+. 列出租戶：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+. 列出命名空間所服務的資料伺服器：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
+. 檢視即時計量，包括就緒狀態和後端健全狀況：
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace>
+----
++
+若要每兩秒重新整理一次檢視，請將 `-- -w 2`新增至命令中。
+
+
+
+
+
+[[remove-an-ndd-node]]
+== 移除一個 NDD 節點
+
+移除 NDD 節點會將其從 Novus 叢集中移除。請選擇與節點狀況相符的變體：永久移除健全的節點、移除已知無回應的節點或緊急移除。
+
+
+CAUTION: 移除節點具有破壞性。永久移除後， `ndd-admin` 沒有命令可將主機從剩餘節點中移除。
+
+.開始之前
+確認叢集運作狀況良好：
+
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+[[remove-a-healthy-ndd-node-permanently]]
+=== 永久移除一個健全的 NDD 節點
+
+在移除健全節點之前，您應該將其中繼資料服務職責轉移到另一個健全節點，以便命名空間繼續提供服務。
+
+
+CAUTION: 您無法轉移擁有命名空間根目錄的 NDD 節點的中繼資料服務職責。請先轉移根目錄的所有權，或安排停電。
+
+.步驟
+. 將子樹從節點上移開：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- node drain --drain <node_id>
+----
+. 等待移轉閒置：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- migration progress
+----
+. 確認該節點未擁有任何項目：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- subtree owned <mds_id>
+----
+. 移除節點：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- node leave <mds_id>
+----
+. 驗證叢集是否運作正常：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+
+
+[[remove-an-unhealthy-ndd-node-that-is-known-to-be-nonresponsive]]
+=== 移除已知無回應的不健全 NDD 節點
+
+當節點變得不健全並失去其中繼資料服務心跳時，它也會失去將其中繼資料服務職責轉移到另一個節點的能力。發生這種情況時，您必須使用另一個運作正常的節點，將不健全且無回應的節點從叢集中移除。
+
+.步驟
+. 確認運作中的節點仍會回應。在執行命令之前，請將  `<operational-host>` 替換為運作中節點的位址：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <operational-host> -- cluster status
+----
+. 從正常運作的節點中移除無回應節點。將 `<mds_id>`替換為無回應節點的 ID：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <operational-host> -- node force-remove <mds_id>
+----
+
+
+
+
+[[remove-an-ndd-node-in-an-emergency]]
+=== 緊急情況下移除 NDD 節點
+
+最佳實務做法是在將節點從叢集中移除之前，先將其中繼資料服務職責轉移到另一個正常運作的節點。只有在緊急情況下，才應在未先轉移中繼資料服務職責的情況下移除節點。
+
+.步驟
+. 從運作中的節點移除節點。在執行命令之前，請將  `<operational-host>` 和  `<mds_id>` 替換為運作中節點的位址與要移除之節點的 ID：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namesapce> --host <operational-host> -- node force-remove <mds_id>
+----
+

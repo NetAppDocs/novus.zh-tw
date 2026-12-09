@@ -1,0 +1,78 @@
+---
+sidebar: sidebar 
+permalink: administer/add-ndd-node-group.html 
+keywords: novus, novus data director, ndd, node group, add, host prepare, namespace apply 
+summary: 將 Novus Data Director 節點群組新增至現有的 Novus 叢集，以擴充其中繼資料容量或取代故障節點。 
+---
+= 將 Novus Data Director 節點群組新增至 Novus 叢集
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+將 Novus Data Director（NDD）節點群組新增至現有的 Novus 叢集，以變更叢集的大小或替換故障的節點。
+
+.開始之前
+無密碼 `sudo` 可從現有的 NDD 節點連接到新主機。
+
+.步驟
+. 驗證叢集是否運作正常：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+. 將新主機新增至站台組態：
++
+.. 將主機新增至主機清單。
+.. 將主機附加至命名空間的網路網域附件。
+.. 將主機加入中繼資料儲存的資料主機中，數量為副本數的倍數。
+.. 將主機附加至協定服務的 MDS 主機。
++
+保持現有條目順序。清單僅支援追加內容。
+
+
+
+. 僅準備新主機：
++
+[source, cli]
+----
+ndd-admin host prepare --config site.py --host <new-host-address> --packages-dir /root/rpms --yes
+----
+. 預覽變更：
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --check
+----
+. 套用變更：
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --yes
+----
++
+apply 命令會將新主機加入命名空間。它不會重新部署命名空間中已有的節點。完成後，它會顯示類似如下的訊息，其中  `N` 是產生編號：
+
++
+[listing]
+----
+Applied namespace <namespace> (generation N)
+----
+. 驗證新節點是否已啟動：
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+
+
+.結果
+狀態輸出中，每個節點（包括新節點）都處於新的生命週期狀態，並且檢查通過。

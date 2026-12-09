@@ -1,0 +1,12 @@
+---
+section: use
+title: 使用 Novus
+entries:
+- title: 為 Novus 租戶配置 NDD 部署
+  url: "/use/provision-ndd-deployment.html"
+- title: 為租戶建立全域命名空間
+  url: "/use/create-tenant-global-namespace.html"
+- title: 設定租戶命名空間的容量
+  url: "/use/set-tenant-capacity.html"
+- title: 為租戶命名空間設定 QoS
+  url: "/use/set-tenant-qos.html"

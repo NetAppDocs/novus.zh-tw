@@ -15,12 +15,20 @@ indexpage:
       url: "/get-started/novus-architecture.html"
     - title: 需求
       url: "/get-started/requirements.html"
-  - title: 使用 Novus Data Director
+    - title: 安裝適用於 NetApp Novus 的 AFF A90
+      url: "/install-a90-novus/install-overview.html"
+    - title: 部署 Novus
+      url: "/deploy/learn-deploy.html"
+  - title: 管理和監控
     links:
-    - title: 了解如何使用 NDD
-      url: "/use-ndd/learn-use-ndd.html"
-    - title: 評估 NDD 健全狀況
-      url: "/use-ndd/task-check-health.html"
+    - title: 佈建 NDD 部署
+      url: "/use/provision-ndd-deployment.html"
+    - title: 建立全域命名空間
+      url: "/use/create-tenant-global-namespace.html"
+    - title: 監控租戶命名空間
+      url: "/administer/monitor-tenant-namespaces.html"
+    - title: 升級 NDD 軟體
+      url: "/administer/upgrade-ndd.html"
   - title: 取得更多資訊
     links:
     - title: Novus 系統常見問題解答

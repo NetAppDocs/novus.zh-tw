@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: administer/view-tenant-deployments.html 
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager 
+summary: 在 Novus Data Director 中檢查 Novus 租戶部署，包括租戶、狀態、拓撲以及每個租戶專用的資料伺服器節點。 
+---
+= 檢視 Novus 租戶部署及其資料伺服器節點
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+檢視每個 Novus Data Director （NDD） 部署、其租戶，以及專用於每個租戶的 NetApp Novus 節點的 AFF A90，並檢查部署狀態與拓撲。
+
+.步驟
+. 開啟 *Novus Data Director*。
++
+該頁面列出了每個部署、其租戶及其狀態：已排隊、正在驗證、正在部署、就緒或失敗。
+
+. 若要查看部署的詳細資料，請開啟其記錄。
++
+此記錄顯示了 NetApp Novus 節點的已儲存名稱、IP、處理量以及所選的 AFF A90。它還顯示了拓撲、NDD 主機健全狀況以及到節點的路徑。
+
+

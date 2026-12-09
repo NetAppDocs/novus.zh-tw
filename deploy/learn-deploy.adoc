@@ -1,0 +1,143 @@
+---
+sidebar: sidebar 
+permalink: deploy/learn-deploy.html 
+keywords: novus deploy manager, deploy manager, novus, deployment, ndd, novus data director 
+summary: 您可以使用 Novus Deploy Manager 部署 Novus，這是一個網路型的公用程式，可協助自動化儲存系統的安裝和組態。在嘗試部署之前，您應該了解該公用程式並準備好必要的硬體、網路和伺服器組態。 
+---
+= 了解如何部署 Novus
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+您可以使用 Novus Deploy Manager 部署 Novus，這是一個網路型的公用程式，可協助自動化儲存系統的安裝和組態。在嘗試部署之前，您應該了解該公用程式並準備好必要的硬體、網路和伺服器組態。
+
+
+
+[[overview-of-novus-deploy-manager]]
+== Novus Deploy Manager 概述
+
+Deploy Manager 分兩個階段設定並設置 Novus 儲存系統，您需要依序執行這兩個階段。在第一階段，它會為 Novus 叢集建立 AFF A90，並為每個租戶配置儲存設備。這些系統執行針對 Novus 最佳化的 ONTAP 特殊版本，並儲存租戶資料。您可以透過精靈設定每個叢集，也可以上傳 JSON 或 CSV 檔案中的定義。在第二階段，Deploy Manager 會在 NDD 伺服器上安裝所需的軟體，並將其連接到 ONTAP 儲存設備。NDD 伺服器管理中繼資料，並將每個租戶的全域命名空間呈現給 NFS 儲存設備用戶端。
+
+第二階段使用第一階段所建立的磁碟區，因此必須先成功完成第一階段才能開始第二階段。完成初始部署後，您可以為現有叢集新增租戶，而無需重複初始叢集層級的步驟。下表提供 Deploy Manager 在部署期間設定內容的總結。
+
+[cols="1,3"]
+|===
+| Novus 分層或元件 | Deploy Manager 設定的內容 
+
+
+| Novus 叢集的 AFF A90 | 每個 HA 配對會轉換為一個雙節點 ONTAP 叢集，包含 Aggregate、叢集管理網路、DNS、NTP 和授權。 
+
+
+| Novus A90 上的租戶儲存設備 | 每個租戶都有一個儲存設備虛擬機器 (SVM)，配備 NFS 服務、資料網路介面、匯出原則和 QoS 原則，以確保達到約定的處理量。FlexVol Volume 是根據租戶的容量和處理量來分配。 
+
+
+| Novus Data Directors | NDD 軟體、中繼資料服務的儲存設備，以及 eBGP 和 VLAN 連網均在每部主機上設定。網路模式為下列之一：搭配 BGP 的主機網路、VLAN 或搭配 BGP 的 VLAN。並非每個部署都會同時設定 eBGP 和 VLAN。 
+
+
+| 租戶命名空間 | 每個租戶建立一個命名空間（一對一對映），用戶端使用 NFSv4.1 裝載。僅當網路模式包含 BGP 時才使用虛擬 IP。在啟用 BGP 模式的 VLAN 中，租戶可以共享 IP 位址。Deploy Manager 會指派從 2049 開始的 NFS 連接埠；營運者無需提供連接埠。 
+|===
+Deploy Manager 會驗證位址、序號和容量。它會拒絕無法運作的組態組合，並根據每個租戶的合約計算 FlexVol Volume 的數量和大小以及 QoS 值。對於 Novus 叢集的 AFF A90，您可以選擇執行 _試執行_，在不進行任何變更的情況下驗證部署。每個步驟在進行變更之前都會檢查目前的狀態，因此在修正錯誤原因之後，您可以重複執行已停止的作業。
+
+
+
+[[preparing-to-deploy-novus]]
+== 準備部署 Novus
+
+在開始部署之前，您需要準備環境。這包括確保硬體、網路、伺服器和必要的檔案都已就緒。Deploy Manager 會為 Novus 叢集設定 AFF A90 和 NDD 軟體，但無法執行先決條件操作，例如在 NDD 伺服器上準備主機作業系統或設定網路交換器。
+
+
+
+[[deployment-host]]
+=== 部署主機
+
+Deploy Manager 執行於 Linux 主機上，該主機必須能夠連線至其部署的每個系統。該主機具有下列需求或特性：
+
+* Ubuntu 24.04 LTS。
+* 安裝程式以 root 存取權執行。
+* 執行中的 Docker 守護程式和 Docker Compose v2 (`docker compose` 命令）。安裝程式不會安裝 Docker。
+*  `openssl`、 `python3` 和  `systemctl` 命令與支援套件。
+* 瀏覽器介面可使用 TCP 連接埠 5011，REST API 可使用 TCP 連接埠 5012。
+* 對每個 AFF A90 for Novus 節點的管理位址和每個 NDD 伺服器的網路存取。
+* 複製到主機的最新 Deploy Manager 套件，例如 `NetApp_Novus_Deploy_Automation_1.0.0_linux_x64.tar.gz。
+
+
+Deploy Manager 使用自簽名憑證，因此您的瀏覽器會在您首次連線時顯示警告。如有需要，您可以安裝自己的憑證。
+
+
+
+[[netapp-aff-a90-for-novus-hardware]]
+=== NetApp AFF A90 適用於 Novus 硬體
+
+在嘗試部署之前，您需要完成以下裝置的實體安裝。這包括：
+
+* 將每個 Novus 節點的 AFF A90 安裝至機架、接線並開啟電源。依計畫連接電源、資料與管理（BMC）纜線。
+* 透過 BMC 為每個節點指派一個管理 IP 位址，並在每個節點上使用相同的管理憑證。
+* 記錄每個節點的硬體序號。Deploy Manager 使用這些序號來識別每個 HA 配對中的節點。
+* 讓節點保持未叢集狀態。Deploy Manager 會建立叢集。
+* 僅使用內部磁碟機，所有磁碟機容量相同，採用滿配（48 個磁碟機）或半配（24 個磁碟機）組態。
+* 不要將每個節點上的兩個前端連接埠綁定在一起。
+
+
+
+
+[[ndd-servers]]
+=== NDD 伺服器
+
+如下準備至少三台實體 NDD 伺服器：
+
+* 在每台伺服器上安裝包含 NFS v4 的 Red Hat Enterprise Linux（RHEL）9.8 或更新版本。
+* 設定每台伺服器上的網路連接埠。Deploy Manager 不會安裝或設定作業系統。
+* 提供 root 存取權，或提供無需密碼提示即可執行 `dnf`和管理 LVM 的帳戶。
+* 確保部署主機可以透過 SSH 存取伺服器。
+* 在每部伺服器上識別兩個未使用的磁碟機；Deploy Manager 會抹除您選取的磁碟機。
+* 將 NDD RPM 檔案放在部署主機上的一個目錄中。請使用適用於 RHEL 9 的 RPM，而不是 `.tar.gz` 檔案或 `.deb` 檔案。
+
+
+
+
+[[network]]
+=== 網路
+
+選擇網路模式，必須為下列三種模式之一：主機網路（含 BGP）、VLAN 或 VLAN（含 BGP）。部署 Novus 之前，請如下設定網路：
+
+* 根據 NetApp 指南設定前端網路，並為 Novus 節點和 NDD 伺服器提供 AFF A90 可用的連接埠。
+* 在交換器上透過點對點連結設定 eBGP 對等關係，每個 NDD 伺服器使用一條連結。部署不會設定交換器，因此對等關係必須已建立。
+* 為每個租戶分配一個唯一的 VLAN ID。如果每個租戶使用不同的 NFS 連接埠，則租戶可以共享一個虛擬 IP 位址。
+* 保持管理網路與資料網路分隔。
+* 為 NDD 伺服器開啟 TCP 連接埠 2049、50051 和 1186。允許從每個 NDD 伺服器到 AFF A90 的 TCP 2049，以供 Novus 資料網路介面使用。
+
+
+
+
+[[summary-of-required-information]]
+== 所需資訊總結
+
+部署前請務必收集所有必要的組態資訊。下表總結了您需要的資訊。
+
+
+TIP: Deploy Manager 會提示輸入密碼，所以不要將密碼儲存在組態檔中。
+
+[cols="2,3"]
+|===
+| 項目 | 詳細資料 
+
+
+| ONTAP 授權檔案 | 為 Novus 叢集部署新的 AFF A90 需要此檔案。請將檔案複製到部署主機。 
+
+
+| AFF A90 用於 Novus 叢集資訊 | 叢集名稱、節點管理 IP 位址和序號、叢集管理 IP 位址、子網路遮罩和閘道、DNS 網域和伺服器、NTP 伺服器以及資料網路子網路遮罩和閘道。對於新叢集，ONTAP 系統管理員帳戶必須是 `admin`。 
+
+
+| 租戶資訊 | 對於每個租戶，名稱、儲存設備 VM 名稱、VLAN ID、虛擬 IP 位址、資料網路 IP 位址、資料連接埠、讀取和寫入處理量，以及容量。每個 FlexVol Volume 的最小大小為 100 GB。 
+
+
+| NDD 伺服器資訊 | 每台伺服器的管理 IP 位址、SSH 使用者、父網路介面名稱、本機和交換器 /31 位址、磁碟機序號、記憶體容量和 vCPU 數量。 
+
+
+| eBGP 資訊 | NDD 伺服器和交換器的自治系統編號（ASN）。 
+
+
+| 密碼 | ONTAP 系統管理員密碼和 NDD 伺服器的 SSH 密碼。每個密碼都必須至少包含八個字元。 
+|===

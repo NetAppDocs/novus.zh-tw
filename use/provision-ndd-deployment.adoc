@@ -1,0 +1,63 @@
+---
+sidebar: sidebar 
+permalink: use/provision-ndd-deployment.html 
+keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete, provision 
+summary: 為租戶配置 Novus Data Director 部署，保留 AFF A90 節點以符合所需的處理量，並在不再需要時刪除該部署。 
+---
+= 為租戶配置 Novus Data Director 部署
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+配置 Novus Data Director (NDD) 部署，並為租戶專門分配 NetApp Novus 節點的 AFF A90，以便租戶獲得所需的處理量。
+
+配置 NDD 部署會為租戶的 NetApp Novus 節點保留 AFF A90。您輸入的處理量決定了所需的節點數量，每個節點最高可達 50 GB/s。
+
+.開始之前
+* 您已登入 Novus Deploy Manager。
+* 至少有一台用於 NetApp Novus 部署的 AFF A90 已成功完成。請參閱 link:../administer/manage-a90-systems.html["管理 NetApp Novus 系統的 AFF A90"]。
+* 您必須有足夠的空閒 NDD 節點來滿足所需的處理量。已指派給其他租戶的節點不能使用。
+* 三個 NDD 主機（一個主主機和兩個副本主機）必須能夠透過 SSH 從控制台伺服器存取。
+* 主機上必須有可供安裝的 NDD 套件。
+
+
+.步驟
+. 開啟 *Novus Data Director*。
+. 選擇 *Provision Novus Data Director*。
+. 輸入租戶名稱和所需資訊，然後選擇 *儲存*。
++
+** 設定過程使用三個管理 IP 位址。您也可以選擇輸入最多三個用戶端 IP 位址。用戶端 IP 位址僅供參考。
+
+
+. 選擇適用於 NetApp Novus 叢集的 AFF A90，然後選擇節點。
++
+您輸入的處理量決定了所需的節點數量。已分配給其他租戶的節點將不予提供。
+
+. 請驗證您的輸入內容。
++
+您不能使用複製的租戶名稱、複製的 IP、錯誤的節點數量，或已保留的節點。
+
+. 檢閱您的輸入內容，然後提交。
+
+
+.結果
+配置完成後，部署會顯示綠色狀態標籤和已完成的步驟清單。如果配置失敗，狀態為 *失敗*，且進度對話方塊會顯示失敗的步驟。
+
+
+
+[[delete-an-ndd-deployment]]
+== 刪除 NDD 部署
+
+刪除 NDD 部署會釋放專用於該租戶的節點。沒有分隔的步驟可以僅分離這些節點。
+
+
+NOTE: 部署完成後，您無法變更租戶。刪除操作只會移除 Novus Deploy Manager 記錄。NDD 仍會安裝在三台主機上。
+
+.步驟
+. 開啟 *Novus Data Director*。
+. 選擇要刪除的部署。
+. 選擇 *Delete*。
+

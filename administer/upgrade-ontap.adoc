@@ -1,0 +1,359 @@
+---
+sidebar: sidebar 
+permalink: administer/upgrade-ontap.html 
+keywords: novus, upgrade, update, ndu, ontap, software, automatic, automated, nondisruptively, non-disuptive, cluster 
+summary: 下載 ONTAP 映像，選擇性地預先配置韌體，重新開機 SP 或 BMC，然後在 Novus 系統的 AFF A90 上執行自動不中斷升級（ANDU）。 
+---
+= 在 Novus 系統上升級 ONTAP 軟體
+:hardbreaks:
+:toclevels: 1
+:allow-uri-read: 
+:toclevels: 1
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+當您在 Novus 系統的 AFF A90 上升級 ONTAP 時，ONTAP 會自動在每個節點上安裝新映像，檢查叢集是否可以升級，然後執行升級。
+
+
+NOTE: 如果您透過 NetApp Console 升級 ONTAP，請依照 link:https://docs.netapp.com/us-en/console-software-updates/get-started/software-updates.html["NetApp Console 文件中的升級程序"^]。
+
+.開始之前
+Novus 系統的 AFF A90 需要特定的 ONTAP 軟體映像，這些映像作為 NetApp Novus 軟體的元件，在 NetApp 支援網站上提供。在升級 Novus 系統的 AFF A90 上的 ONTAP 軟體映像之前，請檢閱 NetApp Novus 軟體下載頁面上列出的任何注意事項或已知問題。
+
+
+
+[[step-1-download-the-ontap-software-image]]
+== 步驟 1：下載 ONTAP 軟體映像
+
+在升級 AFF A90 for Novus 系統上的 ONTAP 之前，請將 ONTAP 軟體映像下載到網路上的 HTTPS、HTTP 或 FTP 伺服器，或下載到本機資料夾。如果將映像下載到 HTTPS 伺服器，則必須在本機系統上安裝該伺服器的 CA 憑證。
+
+.關於此任務
+如果您要升級採用靜態資料加密的 AFF A90 for Novus 系統，則必須下載適用於非限制國家的 ONTAP 軟體映像。如果您使用適用於限制國家的 ONTAP 軟體映像，系統會當機，且您會失去對 Volume 的存取。
+
+.步驟
+. 在 NetApp 支援網站的 link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab["軟體下載"^] 區域中，尋找最新的 NetApp Novus 軟體。
+. 將 ONTAP 軟體映像複製到適當的位置。
+
+
+
+
+[[step-2-optionally-pre-stage-firmware-for-a-single-reboot-upgrade]]
+== 步驟 2：（選用）預先準備韌體，以進行單一重新開機升級
+
+您無需單獨下載韌體，但您可以這麼做，以便為系統進行單一重新開機升級做好準備。
+
+ONTAP 升級套件包含叢集的韌體，並將其複製到每個節點的開機裝置。ONTAP 會將每個開機裝置上的 BIOS 和 LOADER 韌體版本與目標 ONTAP 映像中的版本進行比較。如果開機裝置具有較新的韌體， ONTAP 會略過套裝組合的韌體，且升級會在單一重新開機中完成。如果套裝組合的韌體較新，則需要額外重新開機。
+
+.開始之前
+您必須從 link:https://mysupport.netapp.com/site/downloads/firmware/system-firmware-diagnostics["NetApp 支援網站"^] 下載較新的 BIOS 或 LOADER 服務映像。
+
+.步驟
+. 將權限等級設定為進階：
++
+[source, cli]
+----
+set -privilege advanced
+----
+. 將最新的服務"映像"下載到每個節點的開機設備：
++
+[source, cli]
+----
+system node firmware download -node <node_name> -package
+----
++
+對叢集中每個需要接收新韌體的節點重複此步驟。
+
+. 返回管理員權限：
++
+[source, cli]
+----
+set -privilege admin
+----
+. 請檢查每個節點開機設備上目前的韌體版本：
++
+[source, cli]
+----
+system node firmware bootmedia show
+----
++
+預先準備的韌體版本應高於目標 ONTAP "映像"中隨附的版本。
+
+
+
+
+
+[[step-3-reboot-the-sp-or-bmc]]
+== 步驟 3：重新開機 SP 或 BMC
+
+為確保順利更新，請在升級開始前重新開機 SP 或 BMC。一次只能重新開機一個 SP 或 BMC。等待重新開機的 SP 或 BMC 完全循環後，再重新開機下一個。
+
+使用 ONTAP、SP 或 BMC CLI 重新開機。
+
+[role="tabbed-block"]
+====
+.CLI
+--
+重新開機 SP 或 BMC：
+
+[source, cli]
+----
+system service-processor reboot-sp -node <node_name>
+----
+--
+.SP
+--
+重新啟動 SP：
+
+[source, cli]
+----
+sp reboot
+----
+--
+.BMC
+--
+重新啟動 BMC：
+
+[source, cli]
+----
+bmc reboot
+----
+--
+====
+
+
+[[step-4-upgrade-the-ontap-software]]
+== 步驟 4：升級 ONTAP 軟體
+
+在軟體升級過程中，ONTAP 會自動在每個節點上安裝目標 ONTAP 映像，驗證叢集是否可以成功升級，然後根據叢集中的節點數量在背景執行批次升級或循環升級。
+
+link:https://docs.netapp.com/us-en/ontap/upgrade/concept_upgrade_methods.html["了解批量升級和循環升級流程。"^]
+
+
+NOTE: 在 ANDU 啟動之前修改 `storage failover modify-auto-giveback`命令選項的設定不會影響升級過程。ANDU 程序會在更新所需的接管/歸還期間忽略此選項的任何預設值。例如，在啟動 ANDU 之前將 `-autogiveback`設為 false 不會中斷歸還前的自動升級。在link:https://docs.netapp.com/us-en/ontap-cli/search.html?q=storage+failover+modify-auto-giveback["ONTAP 指令參考"^]中深入瞭解 `storage failover modify-auto-giveback`。
+
+.步驟
+[role="tabbed-block"]
+====
+.System Manager
+--
+. 驗證 ONTAP 目標映像：
++
+.. 選取 *叢集 > 總覽*。
+.. 在 *概覽* 窗格的右側角落，選取 image:icon_kabob.gif["選單選項圖示"]，然後選取 *ONTAP 更新*。
+.. 在 *叢集更新* 標籤中，新增映像或選擇可用映像。
++
+|===
+
+
+| 如果您想要…… | 然後 ...... 
+
+
+ a| 
+從本機資料夾新增新的軟體映像
+
+您應該已經將映像下載至本機用戶端。
+ a| 
+... 在 *可用軟體映像* 下，選取 *從本機新增*。
+... 瀏覽至您儲存軟體映像的位置，選取該映像，然後選取 *開啟*。
+
+
+
+
+ a| 
+從 HTTP 或 FTP 伺服器新增新的軟體映像
+ a| 
+... 選擇 *從伺服器新增*。
+... 在 *新增軟體映像* 對話方塊中，輸入您從 NetApp 支援網站下載 ONTAP 軟體映像的 HTTP 或 FTP 伺服器 URL。
++
+對於匿名 FTP，您必須以 \ftp://anonymous@ftpserver 格式指定 URL。
+
+... 選取 *新增*。
+
+
+
+
+ a| 
+選擇可用的映像
+ a| 
+選擇列出的其中一個映像。
+
+|===
+.. 選擇 *Validate* 以執行升級前驗證檢查。
++
+如果在驗證過程中發現任何錯誤或警告，它們將與修正措施清單一起顯示。您必須先解決所有錯誤，然後才能繼續升級。最佳實務做法是同時解決警告。
+
+
+
+. 選擇 *下一步*，然後選擇 *更新*
++
+驗證將再次執行。任何剩餘的錯誤或警告都會顯示出來，並附有修正措施清單。您必須先修正錯誤才能繼續升級。如果驗證完成時存在警告，您可以修正這些警告，或選擇 *帶警告更新*。
+
+. 如果升級因錯誤而暫停，請執行以下操作：
++
+.. 選擇錯誤訊息以檢視詳細資訊，然後進行更正。
+.. 恢復升級：
++
+選擇 *叢集* > *概覽*，然後選擇 *繼續*
+
+
+
+
+
+.完成後
+升級成功後，節點會重新開機，您將被重新導向至 System Manager 登入頁面。如果節點重新開機時間過長，請重新整理瀏覽器。
+
+--
+.CLI
+--
+. 驗證 ONTAP 目標軟體映像
++
+.. 刪除先前的 ONTAP 軟體套件：
++
+[source, cli]
+----
+cluster image package delete -version <previous_ONTAP_Version>
+----
+.. 將目標 ONTAP 軟體映像載入叢集套件儲存庫：
++
+[source, cli]
+----
+cluster image package get -url location
+----
++
+[listing]
+----
+cluster1::> cluster image package get -url http://www.example.com/software/9.20.1/image.tgz
+
+Package download completed.
+Package processing completed.
+----
+.. 確認叢集套件儲存庫中提供該軟體套件：
++
+[source, cli]
+----
+cluster image package show-repository
+----
++
+[listing]
+----
+cluster1::> cluster image package show-repository
+Package Version  Package Build Time
+---------------- ------------------
+9.20.1              MM/DD/YYYY 10:32:15
+----
+.. 執行自動升級前檢查：
++
+[source, cli]
+----
+cluster image validate -version <package_version_number>
+----
+.. 監控驗證進度：
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+.. 完成驗證過程中確定的所有必要操作。
++
+系統會顯示完整的自動升級預先檢查清單，以及在開始升級程序之前應解決的任何錯誤或警告。您必須先解決所有錯誤，才能繼續進行升級。最佳實務做法是同時解決警告。
+
+
+
+. 產生軟體升級估算：
++
+[source, cli]
+----
+cluster image update -version <package_version_number> -estimate-only
+----
+. 執行軟體升級：
++
+[source, cli]
+----
+cluster image update -version <package_version_number>
+----
++
+每次完成接管和歸還操作後，升級程序會等待八分鐘，以便用戶端應用程式從接管和歸還過程中發生的 I/O 暫停中恢復。如果您的環境需要更長或更短的用戶端穩定時間，您可以使用  `-stabilize-minutes` 參數指定不同的穩定時間。
+
++
+[listing]
+----
+cluster1::> cluster image update -version 9.20.1
+
+Starting validation for this update. Please wait..
+
+It can take several minutes to complete validation...
+
+WARNING: There are additional manual upgrade validation checks...
+
+Pre-update Check      Status     Error-Action
+--------------------- ---------- --------------------------------------------
+...
+20 entries were displayed
+
+Would you like to proceed with update ? {y|n}: y
+Starting update...
+
+cluster-1::>
+----
+. 顯示叢集更新進度：
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+. 如果升級因錯誤而暫停，請執行以下操作：
++
+.. 檢視錯誤並進行更正：
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+.. 恢復升級：
++
+[source, cli]
+----
+cluster image resume-update
+----
+
+
+. 確認每個節點上的升級都已成功完成。
++
+[source, cli]
+----
+cluster image show-update-progress
+----
++
+[listing]
+----
+cluster1::> cluster image show-update-progress
+
+                                             Estimated         Elapsed
+Update Phase         Status                   Duration        Duration
+-------------------- ----------------- --------------- ---------------
+Pre-update checks    completed                00:10:00        00:02:07
+Data ONTAP updates   completed                01:31:00        01:39:00
+Post-update checks   completed                00:10:00        00:02:00
+3 entries were displayed.
+
+Updated nodes: node0, node1.
+----
+. 觸發 AutoSupport 通知：
++
+[source, cli]
+----
+autosupport invoke -node * -type all -message "Finishing_NDU"
+----
++
+如果您的叢集未設定為傳送 AutoSupport 訊息，則會在本機儲存一份通知複本。
+
+
+
+--
+====
+.接下來呢？
+如果您已預先暫存韌體，請使用 `system node firmware bootmedia show`命令驗證每個節點上的預期韌體版本是否為作用中。

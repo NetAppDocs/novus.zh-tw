@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-a90-systems.html 
+keywords: novus, deploy manager, aff a90, ontap data server, add, view, remove, inventory 
+summary: 使用 Novus Deploy Manager 為 NetApp Novus 系統新增、檢視和移除 AFF A90，以便擴充和維護 Novus 叢集的儲存容量和效能。 
+---
+= 管理 NetApp Novus 系統的 AFF A90
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+在 Novus Deploy Manager 中檢視、新增或移除 NetApp Novus 系統的 AFF A90，以擴充和維護 Novus 叢集的儲存容量和效能。
+
+.開始之前
+* 您已登入 Novus Deploy Manager。
+* Novus 叢集已在運作。
+
+
+
+
+[[view-aff-a90-for-netapp-novus-systems]]
+== 檢視 NetApp Novus 系統的 AFF A90
+
+檢視已部署在 Novus 叢集中的系統以及為每個系統儲存的組態。
+
+.步驟
+. 選擇 *ONTAP 資料伺服器*。
++
+該頁面列出每個叢集，包括其叢集名稱、叢集管理 IP、節點管理 IP、儲存設備虛擬機器、資料 LIF IP、協定和狀態。
+
+. 若要查看系統的已儲存組態，請選擇叢集名稱。
+
+
+
+
+[[add-an-aff-a90-for-netapp-novus-ha-pair]]
+== 為 NetApp Novus HA 配對新增 AFF A90
+
+新增 HA 配對可擴充 Novus 叢集的儲存設備與效能容量。您新增的每個配對都會在「儲存設備」頁面上顯示為獨立的一列。
+
+
+NOTE: Novus Deploy Manager 無法將節點或另一個 HA 配對新增至已部署的 AFF A90 for NetApp Novus 叢集。*Deploy Cluster* 會建立一個分隔的雙節點系統，而 *Use Existing Cluster* 則會在已執行的配對上設定儲存設備。這兩個行動都不會將新的配對加入該叢集中。
+
+.步驟
+. 選擇 *ONTAP 資料伺服器*，然後選擇 *部署叢集*。
+. 選擇*手動輸入*。
++
+如果您已準備好包含所需資訊的 CSV 或 JSON 檔案，您可以選擇 *上傳 CSV 或 JSON*。
+
+. 選擇您要新增的*叢集數量*。
++
+每個叢集可以包含單一 HA 配對。
+
+. 選取 *新增詳細資料*，然後選取 *叢集詳細資料*。
+. 確保未選取 *使用現有叢集*，然後輸入叢集名稱。
++
+每個叢集名稱必須是唯一的。
+
+. 輸入叢集 IP 位址、管理子網路、管理閘道、DNS 網域和名稱伺服器。
+. 選取 *選擇授權檔案* 以新增授權。
+. 選擇 *節點詳細資料*，然後輸入兩個節點的節點管理 IP 和序號。
+. 選擇 *憑證*，然後輸入您的 ONTAP 管理員使用者名稱和密碼。
+. 選擇 *彙總詳細資訊*，然後輸入每個節點的彙總和 RAID 類型。
+. 如果您要設定加密金鑰管理程式，請選取 *加密*，然後選取內建金鑰管理程式 (OKM) 或外部金鑰管理程式 (KIMP)。
+. 選擇 *租戶*，然後輸入所需的租戶資訊。
+. 選擇 *新增叢集*。
+. 選擇 *驗證網路*，然後完成 *審核和部署*。
+. 若要新增另一個 HA 配對，請重複這些步驟。
+
+
+.結果
+部署完成後，HA 配對會在「儲存設備」頁面上顯示為新的一列，其中包含其叢集管理 IP、節點管理 IP 和資料 LIF IP。如果部署失敗，狀態為 *失敗*，且進度對話方塊會顯示失敗的步驟。
+
+
+
+[[remove-an-aff-a90-for-netapp-novus-system-from-novus-deploy-manager]]
+== 從 Novus Deploy Manager 移除適用於 NetApp Novus 系統的 AFF A90
+
+移除系統會將其所在行從 Novus Deploy Manager 中刪除。系統本身保持不變。
+
+
+NOTE: 刪除僅會從 Novus Deploy Manager 移除該列。它不會從 Novus 叢集中移除 HA 配對。
+
+.開始之前
+確認沒有 Novus Data Director 使用該系統。Novus Deploy Manager 拒絕刪除 Novus Data Director 部署仍在使用的系統。
+
+.步驟
+. 開啟 *ONTAP Data Servers*。
+. 選取您要移除的系統所在的列。
+. 選擇 *Delete*。
+
